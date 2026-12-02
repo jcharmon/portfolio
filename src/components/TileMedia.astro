@@ -20,7 +20,7 @@ import bobbiePoster from "../assets/home/tile-bobbie-poster.jpg";
 import thrivePoster from "../assets/home/tile-thrive-poster.jpg";
 
 const tiles: Record<ProjectSlug, { src: ImageMetadata; alt: string }> = {
-  opm: { src: opm, alt: "The new OPM insurance elections screen in a browser over a federal records room" },
+  opm: { src: opm, alt: "OPM Retirements: the new insurance elections screen in a browser, a retired couple on their couch, and a phone showing \u201cYour retirement is official\u201d" },
   thrive: { src: thrivePoster, alt: "Thrive Mobile: the Thrive app on a phone home screen, people on their phones, the eSIM setup screens and the Thrive logo" },
   bobbie: { src: bobbiePoster, alt: "Bobbie: a baby with mom, a mom feeding her baby, a hand holding the Bobbie formula can, Bobbie moms with their kids, a Bobbie gift card and the Bobbie logo" },
   "google-fi": { src: googleFi, alt: "A man laughing on a call, with the Google Fi app on a phone and the sign-up page in a browser" },
@@ -33,7 +33,10 @@ const tiles: Record<ProjectSlug, { src: ImageMetadata; alt: string }> = {
 const loops: Partial<Record<ProjectSlug, string>> = {
   bobbie: "/tiles/tile-bobbie.webp",
   thrive: "/tiles/tile-thrive.webp",
+  opm: "/tiles/tile-opm.webp",
 };
+// The big OPM tile also has a square-ish loop to match its square-ish still
+const tallLoop = "/tiles/tile-opm-large.webp";
 
 interface Props { slug: ProjectSlug; eager?: boolean; large?: boolean }
 const { slug, eager = false, large = false } = Astro.props;
@@ -49,11 +52,13 @@ const sizes = large ? "(max-width: 1023px) 100vw, 620px" : "(max-width: 1023px) 
       {/* Square-ish picture for the big desktop tile, 4:3 one where the tile is 4:3 (the home page picks) */}
       <Image class="bg tall" src={opmLarge} widths={[640, 1248, 1800, 2400]} sizes="(max-width: 1023px) 100vw, 620px" alt={tile.alt} quality={92} loading="eager" fetchpriority="high" />
       <Image class="bg wide" src={tile.src} widths={widths} sizes={sizes} alt="" quality={92} loading="lazy" />
+      <img class="bg loop tall" src={tallLoop} alt="" aria-hidden="true" loading="eager" decoding="async" />
+      <img class="bg loop wide" src={loops[slug]} alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </>
   ) : (
     <Image class="bg" src={tile.src} widths={widths} sizes={sizes} alt={tile.alt} quality={92} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
   )}
-  {loops[slug] && (
+  {loops[slug] && !(large && slug === "opm") && (
     <img class="bg loop" src={loops[slug]} alt="" aria-hidden="true" loading={eager ? "eager" : "lazy"} decoding="async" />
   )}
 </div>
