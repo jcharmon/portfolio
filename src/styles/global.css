@@ -14,7 +14,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--theme-bg);
+  background-color: var(--theme-bg);
+  /* Very subtle square grid behind the whole site (preview). Change --grid-size or --grid-line to tune it. */
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
   color: var(--theme-text);
   font-family: var(--font-sans);
   font-size: var(--type-body-size);

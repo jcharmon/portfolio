@@ -41,9 +41,31 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
         <slot />
       </main>
     </div>
+    <!-- Phones: small "back to top" button, shows once you scroll down -->
+    <button class="to-top" type="button" aria-label="Back to top" tabindex="-1">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 15.8333V4.16667M10 4.16667L4.16667 10M10 4.16667L15.8333 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
     <script>
       import { startMotion } from "../scripts/motion";
       startMotion();
+
+      // Back-to-top button: appears after scrolling about one screen down
+      const toTop = document.querySelector<HTMLButtonElement>(".to-top");
+      if (toTop) {
+        const update = () => {
+          const show = window.scrollY > window.innerHeight * 0.8;
+          toTop.classList.toggle("is-visible", show);
+          toTop.tabIndex = show ? 0 : -1;
+        };
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        toTop.addEventListener("click", () => {
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+      }
 
       // Looping videos: Safari (especially iPhones in Low Power Mode) can refuse to
       // autoplay and shows a play button instead. Keep asking them to play, and
@@ -70,7 +92,6 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
   }
   .sidebar {
     border-right: 1px solid var(--theme-border);
-    background: var(--theme-bg);
   }
   .sidebar-inner {
     position: sticky;
@@ -100,6 +121,37 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
     z-index: 100;
   }
 
+  .to-top { display: none; }
+  @media (max-width: 1023px) {
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--theme-border);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--theme-bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--theme-text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+    }
+    .to-top.is-visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
   @media (max-width: 1023px) {
     .shell {
       display: block;
