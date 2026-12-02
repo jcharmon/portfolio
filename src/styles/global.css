@@ -1,4 +1,4 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
 @import "./tokens.css";
 
 *,
@@ -167,3 +167,17 @@ a {
 /* Never show Safari's big play button on looping videos; they play by themselves */
 video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 video::-webkit-media-controls { display: none !important; }
+
+/* Arrow hover: a small nudge up and to the right.
+   Used by the black title boxes on the case study tiles and the black "Let’s talk" button. */
+.arrow-clip {
+  display: inline-flex;
+  flex: none;
+}
+.arrow-clip svg {
+  transition: transform 220ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-clip svg { transition: none; transform: none !important; }
+}
+

@@ -1,5 +1,5 @@
 ---
-/** Figma "Tile / Work": image, then project name and one-line summary. Hover dims the image. */
+/** Figma "Tile / Work": image with the project name in a black box on its bottom-left corner, then a one-line summary. Hover dims the image. */
 import Icon from "./Icon.astro";
 import TileMedia from "./TileMedia.astro";
 import type { Project } from "../content/projects";
@@ -33,14 +33,12 @@ const large = Astro.props.large ?? false;
     {project ? <TileMedia slug={project.slug} eager={Astro.props.eager} large={large} /> : <slot />}
     {dim && <div class="hover-dim" aria-hidden="true"></div>}
     <div class="edge" aria-hidden="true"></div>
-  </div>
-  <div class="caption">
     <p class="title t-body-strong">
       <span>{title}</span>
-      {href && <Icon name="arrow-up-right" size={20} class="arrow" />}
+      {href && <span class="arrow-clip"><Icon name="arrow-up-right" size={20} class="arrow" /></span>}
     </p>
-    <p class="summary t-body muted">{summary}</p>
   </div>
+  <p class="caption summary t-body muted">{summary}</p>
 </Tag>
 
 <style>
@@ -95,21 +93,22 @@ const large = Astro.props.large ?? false;
     opacity: 0;
     transition: opacity var(--dur-med) var(--ease-out);
   }
-  .caption {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  /* Project name: solid black box with white text, sitting on the picture's bottom-left corner */
   .title {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 12px 16px;
+    background: #000;
+    color: #fff;
   }
-  .title :global(.arrow) {
-    opacity: 0;
-    transform: translate(-4px, 4px);
-    transition: opacity var(--dur-fast), transform var(--dur-med) var(--ease-out);
-  }
+  .summary { margin: 0; }
   .soon {
     position: absolute;
     left: 12px;
@@ -125,13 +124,11 @@ const large = Astro.props.large ?? false;
       transform: translateY(-6px);
       box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.22);
     }
-    .link:hover .box > :global(:first-child) { transform: scale(1.025); }
-    .link:hover .title :global(.arrow) { opacity: 1; transform: none; }
+    .link:hover .title :global(.arrow) { transform: translate(3px, -3px); }
   }
-  .link:focus-visible .title :global(.arrow) { opacity: 1; transform: none; }
+  .link:focus-visible .title :global(.arrow) { transform: translate(3px, -3px); }
   @media (prefers-reduced-motion: reduce) {
-    .link:hover .box,
-    .link:hover .box > :global(:first-child) { transform: none; }
+    .link:hover .box { transform: none; }
     :global(.js) .box:not(.is-loaded) > :global(:first-child) { transform: none; filter: none; }
   }
   @media (max-width: 1023px) {
