@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: "thrive",
     title: "Thrive Mobile",
-    summary: "Wireless built around health. I built the design team and the brand.",
+    summary: "A wireless carrier that keeps people connected to their health.",
     ready: true,
   },
   {

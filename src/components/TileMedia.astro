@@ -17,17 +17,22 @@ import radpad from "../assets/home/tile-radpad.jpg";
 import googleFi from "../assets/home/tile-google-fi.jpg";
 import opmLarge from "../assets/home/tile-opm-large.jpg";
 import bobbiePoster from "../assets/home/tile-bobbie-poster.jpg";
+import thrivePoster from "../assets/home/tile-thrive-poster.jpg";
 
 const tiles: Record<ProjectSlug, { src: ImageMetadata; alt: string }> = {
   opm: { src: opm, alt: "The new OPM insurance elections screen in a browser over a federal records room" },
-  thrive: {
-    src: thrive,
-    alt: "The Thrive My plan screen, the Thrive app icon on a phone home screen and the Thrive Guide AI chat",
-  },
+  thrive: { src: thrivePoster, alt: "Thrive Mobile: the Thrive app on a phone home screen, people on their phones, the eSIM setup screens and the Thrive logo" },
   bobbie: { src: bobbiePoster, alt: "Bobbie: a mother feeding her baby, Bobbie moms with their kids, the Bobbie formula can and the Bobbie logo" },
   "google-fi": { src: googleFi, alt: "A man laughing on a call, with the Google Fi app on a phone and the sign-up page in a browser" },
   nextnav: { src: nextnav, alt: "The NextNav map on a phone over a city, with people labeled by floor" },
   radpad: { src: radpad, alt: "The RadPad lease signing screen in a browser over a sunny living room" },
+};
+
+// Animated WebP loops (hard cuts, 1.2s per picture) shown over the still first frame.
+// An image, not a video, so it plays everywhere (Low Power Mode, reduced motion settings).
+const loops: Partial<Record<ProjectSlug, string>> = {
+  bobbie: "/tiles/tile-bobbie.webp",
+  thrive: "/tiles/tile-thrive.webp",
 };
 
 interface Props { slug: ProjectSlug; eager?: boolean; large?: boolean }
@@ -48,8 +53,8 @@ const sizes = large ? "(max-width: 1023px) 100vw, 620px" : "(max-width: 1023px) 
   ) : (
     <Image class="bg" src={tile.src} widths={widths} sizes={sizes} alt={tile.alt} quality={92} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
   )}
-  {slug === "bobbie" && (
-    <video class="bg loop" src="/videos/tile-bobbie.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  {loops[slug] && (
+    <img class="bg loop" src={loops[slug]} alt="" aria-hidden="true" loading={eager ? "eager" : "lazy"} decoding="async" />
   )}
 </div>
 
@@ -67,9 +72,5 @@ const sizes = large ? "(max-width: 1023px) 100vw, 620px" : "(max-width: 1023px) 
     height: 100%;
     object-fit: cover;
   }
-  /* Bobbie: short muted loop of photos, the can and the logo, over its first frame */
   .loop { z-index: 1; }
-  @media (prefers-reduced-motion: reduce) {
-    .loop { display: none; }
-  }
 </style>
