@@ -5,7 +5,8 @@
  */
 import type { CaseStudy } from "./types";
 
-import hero from "../assets/nextnav/hero-e1.jpg";
+import hero from "../assets/home/tile-nextnav.jpg";
+import logoMark from "../assets/logos/mark-nextnav.png";
 import hlSeriesE from "../assets/nextnav/highlight-series-e.jpg";
 import hlResearch from "../assets/nextnav/highlight-research.jpg";
 import hlRelationships from "../assets/nextnav/highlight-relationships.jpg";
@@ -24,10 +25,12 @@ const nextnav: CaseStudy = {
     { label: "Role", value: ["Design lead", "UXR / UX / UI design", "Design system"] },
     { label: "Teamwork made it possible", value: ["TM, John Ashenden and the NextNav leadership team."] },
   ],
+  logo: logoMark,
   hero: {
     kind: "image",
     image: hero,
-    alt: "A city at night with 3D floor-level locations, next to the NextNav map on a phone",
+    aspect: "4 / 3",
+    alt: "The NextNav map on a phone over a city, with people labeled by floor",
   },
   blocks: [
     {

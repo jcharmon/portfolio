@@ -88,6 +88,8 @@ export interface CaseStudy {
   title: string;
   summary: string;
   meta: { label: string; value: string[] }[];
+  /** Small black logo mark shown above the title */
+  logo?: ImageMetadata;
   /** Optional big statement shown above the hero picture */
   intro?: string;
   hero:
@@ -104,6 +106,8 @@ export interface CaseStudy {
         kind: "image";
         image: ImageMetadata;
         alt: string;
+        /** Width / height of the picture box, e.g. "4 / 3". Defaults to 880 / 600. */
+        aspect?: string;
       };
   blocks: Block[];
 }
