@@ -5,7 +5,8 @@
  */
 import type { CaseStudy } from "./types";
 
-import hero from "../assets/opm/hero-e1.jpg";
+import hero from "../assets/opm/hero-tile.jpg";
+import logoMark from "../assets/logos/mark-opm.png";
 import mapping1 from "../assets/opm/mapping-1.jpg";
 import mapping2 from "../assets/opm/mapping-2.jpg";
 import mapping3 from "../assets/opm/mapping-3.jpg";
@@ -34,10 +35,12 @@ const opm: CaseStudy = {
       ],
     },
   ],
+  logo: logoMark,
   hero: {
     kind: "image",
     image: hero,
-    alt: "A records room full of paper retirement files, next to the new OPM insurance elections screen",
+    aspect: "880 / 560",
+    alt: "The new OPM insurance elections screen in a browser over a federal records room",
   },
   blocks: [
     {

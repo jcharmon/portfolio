@@ -17,6 +17,8 @@ interface Props {
   dim?: boolean;
   /** Load the picture right away (for tiles at the top of the page) */
   eager?: boolean;
+  /** The big tile in the first row: its picture stretches to the height of the two tiles next to it */
+  large?: boolean;
 }
 const { project } = Astro.props;
 const title = project?.title ?? Astro.props.title;
@@ -24,10 +26,11 @@ const summary = project?.summary ?? Astro.props.summary;
 const href = project ? (project.ready ? `/work/${project.slug}` : undefined) : Astro.props.href;
 const Tag = href ? "a" : "div";
 const dim = Astro.props.dim ?? true;
+const large = Astro.props.large ?? false;
 ---
-<Tag data-reveal class:list={["tile", { link: !!href }]} {...(href ? { href } : {})}>
+<Tag data-reveal class:list={["tile", { link: !!href, large }]} {...(href ? { href } : {})}>
   <div class="box" data-loader>
-    {project ? <TileMedia slug={project.slug} eager={Astro.props.eager} /> : <slot />}
+    {project ? <TileMedia slug={project.slug} eager={Astro.props.eager} large={large} /> : <slot />}
     {dim && <div class="hover-dim" aria-hidden="true"></div>}
     <div class="edge" aria-hidden="true"></div>
   </div>
@@ -36,7 +39,7 @@ const dim = Astro.props.dim ?? true;
       <span>{title}</span>
       {href && <Icon name="arrow-up-right" size={20} class="arrow" />}
     </p>
-    <p class="t-body muted">{summary}</p>
+    <p class="summary t-body muted">{summary}</p>
   </div>
 </Tag>
 
@@ -65,8 +68,8 @@ const dim = Astro.props.dim ?? true;
   .edge {
     position: absolute;
     inset: 0;
-    /* See-through black reads on white edges and on photos alike */
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    /* See-through grey shows on white edges and on dark pictures (NextNav, Meet me offline) alike */
+    border: 1px solid rgba(128, 128, 128, 0.28);
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;

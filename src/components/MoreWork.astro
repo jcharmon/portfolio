@@ -84,9 +84,11 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
                   )}
                   {item.media?.kind === "cycle" && (
                     <div class="cycle fill" data-cycle={item.media.every}>
-                      {item.media.srcs.map((s, i) => (
-                        <Image src={img(s)} alt="" widths={widths} sizes={sizes} class="fill" style={i ? "opacity:0" : ""} />
-                      ))}
+                      <div class="track">
+                        {item.media.srcs.map((s) => (
+                          <Image src={img(s)} alt="" widths={widths} sizes={sizes} class="frame" />
+                        ))}
+                      </div>
                     </div>
                   )}
                   {item.media?.kind === "scroll" && (
@@ -248,17 +250,29 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
   };
   document.querySelectorAll<HTMLElement>(".more-work .tile [data-scroll]").forEach(startScroll);
 
-  // Fast flip through pictures (Acura)
+  // Pictures that slide along one by one (Acura), with the dots following
   document.querySelectorAll<HTMLElement>(".more-work [data-cycle]").forEach((el) => {
     if (reduce) return;
-    const imgs = [...el.querySelectorAll("img")];
+    const track = el.querySelector<HTMLElement>(".track")!;
+    const n = track.children.length;
+    // A copy of the first picture at the end, so the last one slides on into the first
+    track.append(track.children[0].cloneNode(true));
+    const dots = [...(el.closest(".tile")?.querySelectorAll<HTMLElement>(".dots i") ?? [])];
     const every = parseFloat(el.dataset.cycle!) * 1000;
-    // The tile's dots stay still (Jordan found them moving distracting)
     let i = 0;
     setInterval(() => {
-      imgs[i].style.opacity = "0";
-      i = (i + 1) % imgs.length;
-      imgs[i].style.opacity = "1";
+      i += 1;
+      track.style.transition = "";
+      track.style.transform = `translateX(${-i * 100}%)`;
+      dots.forEach((d, k) => d.classList.toggle("on", k === i % n));
+      if (i === n) {
+        // Back to the real first picture without anyone seeing the jump
+        setTimeout(() => {
+          track.style.transition = "none";
+          track.style.transform = "translateX(0)";
+          i = 0;
+        }, 800);
+      }
     }, every);
   });
 
@@ -404,7 +418,7 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
     width: 100%;
     padding: 0;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-tile);
     overflow: hidden;
     isolation: isolate;
     background: var(--theme-surface);
@@ -448,7 +462,20 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
     will-change: transform;
   }
 
-  .cycle :global(img) { transition: none; }
+  .cycle { overflow: hidden; }
+  .cycle .track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .cycle :global(.frame) {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
   .dots {
     position: absolute;
@@ -517,7 +544,7 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
     top: 50%;
     transform: translate(-50%, -50%);
     padding: 6px 12px;
-    border-radius: var(--radius-pill);
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(8px);
     color: var(--theme-text);

@@ -17,7 +17,6 @@ const { variant } = Astro.props;
       <Smiley />
       <nav class="links" aria-label="Contact">
         <TextLink href={site.email} external>Let’s talk</TextLink>
-        <TextLink href={site.resume} external>Resume</TextLink>
       </nav>
     </>
   ) : (
@@ -45,10 +44,10 @@ const { variant } = Astro.props;
     bar.classList.add("links-hidden");
     new IntersectionObserver(
       ([entry]) => {
-        const passed = !entry.isIntersecting && entry.boundingClientRect.top < 56;
+        const passed = !entry.isIntersecting && entry.boundingClientRect.top < 68;
         bar.classList.toggle("links-hidden", !passed);
       },
-      { rootMargin: "-56px 0px 0px 0px" }
+      { rootMargin: "-68px 0px 0px 0px" }
     ).observe(trigger);
   }
 
@@ -73,7 +72,7 @@ const { variant } = Astro.props;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
+      height: 68px;
       padding: 0 var(--gutter);
       background: color-mix(in srgb, var(--theme-bg) 92%, transparent);
       backdrop-filter: saturate(1.4) blur(12px);

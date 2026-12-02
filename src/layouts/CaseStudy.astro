@@ -27,6 +27,7 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
     <div class="side-top">
       <a data-reveal class="back t-body" href="/"><Icon name="arrow-left" size={20} /> All work</a>
       <div class="info" data-reveal>
+        {study.logo && <Image class="mark" src={study.logo} alt="" height={28} densities={[1, 2, 3]} />}
         <h1 class="t-display">{study.title}</h1>
         <p class="t-body">{study.summary}</p>
       </div>
@@ -37,7 +38,7 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
   <div class="content">
     {study.intro && <p class="intro t-heading" data-reveal>{study.intro}</p>}
 
-    <div class="hero" data-reveal data-loader>
+    <div class="hero" data-reveal data-loader style={hero.kind === "image" && hero.aspect ? `--hero-aspect: ${hero.aspect}` : undefined}>
       {hero.kind === "logo-over-photo" ? (
         <>
           <Image class="hero-photo" src={hero.photo} alt="" widths={[720, 1200, 1760]} sizes={heroSizes} />
@@ -52,6 +53,7 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
     <!-- On phones the sidebar is hidden, so the title and details show here -->
     <div class="mobile-info">
       <div class="info" data-reveal>
+        {study.logo && <Image class="mark" src={study.logo} alt="" height={28} densities={[1, 2, 3]} />}
         <h1 class="t-display">{study.title}</h1>
         <p class="t-body">{study.summary}</p>
       </div>
@@ -106,6 +108,14 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
     flex-direction: column;
     gap: 20px;
   }
+  /* Small black logo mark above the title */
+  .info :global(.mark) {
+    display: block;
+    align-self: flex-start;
+    width: auto;
+    height: 28px;
+    margin-bottom: 4px;
+  }
 
   .content {
     max-width: calc(var(--media-max) + 160px);
@@ -116,7 +126,7 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
   }
   .hero {
     position: relative;
-    aspect-ratio: 880 / 600;
+    aspect-ratio: var(--hero-aspect, 880 / 600);
     border-radius: var(--radius-card);
     overflow: hidden;
     container-type: inline-size;
@@ -181,13 +191,14 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
       padding: 8px var(--gutter) 64px;
       gap: 48px;
     }
-    .hero { aspect-ratio: 358 / 244; }
+    .hero { aspect-ratio: var(--hero-aspect, 358 / 244); }
     .mobile-info {
       display: flex;
       flex-direction: column;
       gap: 32px;
     }
     .info { gap: 16px; }
+    .info :global(.mark) { display: none; }
     .blocks { gap: 48px; }
     .text-block { gap: 12px; }
     .text-block + .text-block,

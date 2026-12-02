@@ -6,6 +6,7 @@
 import type { CaseStudy } from "./types";
 
 import hero from "../assets/thrive/hero-e1.jpg";
+import logoMark from "../assets/logos/mark-thrive.png";
 import marketingPage from "../assets/thrive/marketing-page-full.jpg";
 import browserHeader from "../assets/thrive/browser-header.png";
 import enrollmentRow from "../assets/thrive/enrollment-row.jpg";
@@ -29,6 +30,7 @@ const thrive: CaseStudy = {
       ],
     },
   ],
+  logo: logoMark,
   hero: {
     kind: "image",
     image: hero,

@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: "thrive",
     title: "Thrive Mobile",
-    summary: "Founded the design team and rebranded a wireless carrier built around health.",
+    summary: "A wireless carrier that keeps people connected to their health.",
     ready: true,
   },
   {
@@ -32,7 +32,7 @@ export const projects: Project[] = [
   {
     slug: "bobbie",
     title: "Bobbie",
-    summary: "Built a self-serve portal for busy parents and emails that drove $3.6M in year one.",
+    summary: "Shaking the formula stigma, one parent at a time. A portal and emails that drove $3.6M in year one.",
     ready: true,
   },
   {

@@ -5,7 +5,8 @@
  */
 import type { CaseStudy } from "./types";
 
-import hero from "../assets/radpad/hero-e1.jpg";
+import hero from "../assets/home/tile-radpad.jpg";
+import logoMark from "../assets/logos/mark-radpad.png";
 import leaseBuilder from "../assets/radpad/lease-builder.jpg";
 import bankAccount from "../assets/radpad/bank-account.jpg";
 import feeSummary from "../assets/radpad/fee-summary.jpg";
@@ -28,10 +29,12 @@ const radpad: CaseStudy = {
       ],
     },
   ],
+  logo: logoMark,
   hero: {
     kind: "image",
     image: hero,
-    alt: "A sunny living room, next to the RadPad lease signing screen in a browser",
+    aspect: "4 / 3",
+    alt: "The RadPad lease signing screen in a browser over a sunny living room",
   },
   blocks: [
     {

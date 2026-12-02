@@ -5,7 +5,8 @@
  */
 import type { CaseStudy } from "./types";
 
-import hero from "../assets/google-fi/hero-e1.jpg";
+import hero from "../assets/google-fi/hero-tile.jpg";
+import logoMark from "../assets/logos/mark-google-fi.png";
 import hlEveryPhone from "../assets/google-fi/highlight-every-phone.jpg";
 import hlIosBeta from "../assets/google-fi/highlight-ios-beta.jpg";
 import hlSimKit from "../assets/google-fi/highlight-sim-kit.jpg";
@@ -40,10 +41,12 @@ const googleFi: CaseStudy = {
       ],
     },
   ],
+  logo: logoMark,
   hero: {
     kind: "image",
     image: hero,
-    alt: "A man laughing on a phone call, next to the Google Fi app on a phone and the sign-up page in a browser",
+    aspect: "4 / 3",
+    alt: "A man laughing on a call, with the Google Fi app on a phone and the sign-up page in a browser",
   },
   blocks: [
     {

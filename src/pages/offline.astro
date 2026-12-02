@@ -252,7 +252,7 @@ const title = `${offline.tile.title} · ${site.name}`;
     display: block;
   }
   .slide.photo {
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.12);
   }
@@ -296,7 +296,7 @@ const title = `${offline.tile.title} · ${site.name}`;
     .ghosts { display: none; }
     .close { left: 16px; top: var(--top); }
     .controls { right: 16px; top: var(--top); gap: 8px; }
-    .slide.photo { border-radius: 14px; }
+    .slide.photo { border-radius: var(--radius-card); }
     .captions { top: calc(var(--cy) + var(--h) / 2 + 28px); }
     .title { font-size: 24px; }
     .text { font-size: 16px; line-height: 26px; }
