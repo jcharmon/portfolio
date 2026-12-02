@@ -25,14 +25,15 @@ const tiles: Record<ProjectSlug, { src: ImageMetadata; alt: string }> = {
   bobbie: { src: bobbiePoster, alt: "Bobbie: a baby with mom, a mom feeding her baby, a hand holding the Bobbie formula can, Bobbie moms with their kids, a Bobbie gift card and the Bobbie logo" },
   "google-fi": { src: googleFi, alt: "A man laughing on a call, with the Google Fi app on a phone and the sign-up page in a browser" },
   nextnav: { src: nextnav, alt: "The NextNav map on a phone over a city, with people labeled by floor" },
-  radpad: { src: radpad, alt: "The RadPad lease signing screen in a browser over a sunny living room" },
+  radpad: { src: radpad, alt: "The RadPad lease signing screen in a browser over a sunny living room, then the RadPad logo on yellow" },
 };
 
-// Animated WebP loops (hard cuts, 1.2s per picture) shown over the still first frame.
+// Animated WebP loops (hard cuts: Bobbie 1.2s, Thrive and RadPad 1.6s, OPM 2.6s per picture) shown over the still first frame.
 // An image, not a video, so it plays everywhere (Low Power Mode, reduced motion settings).
 const loops: Partial<Record<ProjectSlug, string>> = {
   bobbie: "/tiles/tile-bobbie.webp",
   thrive: "/tiles/tile-thrive.webp",
+  radpad: "/tiles/tile-radpad.webp",
   opm: "/tiles/tile-opm.webp",
 };
 // The big OPM tile also has a square-ish loop to match its square-ish still
