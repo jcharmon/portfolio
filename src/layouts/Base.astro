@@ -105,8 +105,10 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
     min-height: 100vh;
   }
   .sidebar {
-    border-right: 1px solid var(--theme-border);
-    background: var(--theme-bg);
+    /* Fine dotted divider: 1px dark dots, one every 3px */
+    background:
+      linear-gradient(to bottom, #1a1a1a 1px, transparent 1px) right top / 1px 3px repeat-y,
+      var(--theme-bg);
   }
   .sidebar-inner {
     position: sticky;
