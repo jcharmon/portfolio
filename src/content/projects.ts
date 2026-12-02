@@ -14,7 +14,7 @@ export const projects: Project[] = [
   {
     slug: "opm",
     title: "OPM Retirements",
-    summary: "Modernizing how America’s federal workforce retires.",
+    summary: "Helped modernize how America’s federal workforce retires, turning a paper process that took months into a digital one measured in days.",
     ready: true,
   },
   {
