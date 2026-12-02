@@ -33,7 +33,7 @@ const radpad: CaseStudy = {
   hero: {
     kind: "image",
     image: hero,
-    aspect: "4 / 3",
+    aspect: "880 / 560",
     alt: "The RadPad lease signing screen in a browser over a sunny living room",
   },
   blocks: [

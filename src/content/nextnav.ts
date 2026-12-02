@@ -29,7 +29,7 @@ const nextnav: CaseStudy = {
   hero: {
     kind: "image",
     image: hero,
-    aspect: "4 / 3",
+    aspect: "880 / 560",
     alt: "The NextNav map on a phone over a city, with people labeled by floor",
   },
   blocks: [
