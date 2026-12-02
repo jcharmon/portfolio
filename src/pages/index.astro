@@ -28,7 +28,7 @@ const rest = ordered.slice(3);
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
       <div class="links" data-reveal>
-        <TextLink href={site.email} external>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </div>
     </div>
     <p class="t-small-strong muted" data-reveal>{site.location}</p>
@@ -42,7 +42,7 @@ const rest = ordered.slice(3);
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
       <div class="links" data-reveal data-bar-trigger>
-        <TextLink href={site.email} external>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </div>
     </div>
 
@@ -168,6 +168,12 @@ const rest = ordered.slice(3);
       flex-direction: column;
     }
     .mobile-intro { gap: 32px; }
+    /* Bigger greeting on phones and tablets (was 20px) */
+    .mobile-intro h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
     .mobile-footer { padding-top: 8px; }
     .content > :global(.more-work) { margin-top: 24px; }
   }

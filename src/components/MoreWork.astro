@@ -224,6 +224,13 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
             h[k] += height(t);
           }
         });
+        // Size the two columns so both end at the same height, without cropping
+        // anything (a taller column gets a little narrower)
+        list.querySelectorAll<HTMLElement>(".pair").forEach((p) => {
+          const cols = [...p.children] as HTMLElement[];
+          const hs = cols.map((c) => [...c.children].reduce((sum, t) => sum + height(t as HTMLElement), 0));
+          if (hs.every((v) => v > 0)) p.style.gridTemplateColumns = `${(1 / hs[0]).toFixed(4)}fr ${(1 / hs[1]).toFixed(4)}fr`;
+        });
         list.hidden = false;
         list.removeAttribute("aria-hidden");
         rowsEl.hidden = true;

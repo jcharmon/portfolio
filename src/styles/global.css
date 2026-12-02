@@ -28,6 +28,11 @@ h1, h2, h3, p, figure {
   margin: 0;
 }
 
+/* No widows: never leave one word alone on the last line */
+h1, h2, h3, h4, p, li, figcaption, blockquote {
+  text-wrap: pretty;
+}
+
 img {
   display: block;
   max-width: 100%;
