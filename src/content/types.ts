@@ -88,7 +88,7 @@ export interface CaseStudy {
   title: string;
   summary: string;
   meta: { label: string; value: string[] }[];
-  /** Small black logo mark shown above the title */
+  /** Small black logo mark (not shown on the site right now; kept for later) */
   logo?: ImageMetadata;
   /** Optional big statement shown above the hero picture */
   intro?: string;
