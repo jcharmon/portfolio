@@ -16,7 +16,7 @@ const { variant } = Astro.props;
     <>
       <Smiley />
       <nav class="links" aria-label="Contact">
-        <TextLink href={site.email} external box>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </nav>
     </>
   ) : (
@@ -26,7 +26,7 @@ const { variant } = Astro.props;
         All work
       </a>
       <nav class="links" aria-label="Contact">
-        <TextLink href={site.email} external box>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </nav>
     </>
   )}

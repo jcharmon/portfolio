@@ -28,10 +28,15 @@ const rest = ordered.slice(3);
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
       <div class="links" data-reveal>
-        <TextLink href={site.email} external box>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </div>
     </div>
-    <p class="t-small-strong muted" data-reveal>{site.location}</p>
+    {(site.linkedin || site.instagram) && (
+      <nav class="socials" aria-label="Elsewhere">
+        {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
+        {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
+      </nav>
+    )}
   </Fragment>
 
   <div class="content">
@@ -42,7 +47,7 @@ const rest = ordered.slice(3);
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
       <div class="links" data-reveal data-bar-trigger>
-        <TextLink href={site.email} external box>Let’s talk</TextLink>
+        <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </div>
     </div>
 
@@ -63,7 +68,12 @@ const rest = ordered.slice(3);
     <MoreWork title={home.moreWork.title} text={home.moreWork.text} />
 
     <footer class="mobile-footer" data-reveal>
-      <p class="t-small-strong muted">{site.location}</p>
+      {(site.linkedin || site.instagram) && (
+        <nav class="socials" aria-label="Elsewhere">
+          {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
+          {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
+        </nav>
+      )}
     </footer>
   </div>
 </Base>
@@ -85,6 +95,10 @@ const rest = ordered.slice(3);
   .links {
     display: flex;
     gap: 24px;
+  }
+  .socials {
+    display: flex;
+    gap: 18px;
   }
 
   .content {
