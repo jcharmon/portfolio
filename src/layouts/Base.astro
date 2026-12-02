@@ -52,13 +52,16 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
       startMotion();
 
       // No widows (backs up CSS text-wrap: pretty, which older Safari lacks): glue the
-      // last two words of each paragraph and heading together with a non-breaking space
+      // last two words of each paragraph together with a non-breaking space
       {
-        document.querySelectorAll("h1, h2, h3, h4, p, li, figcaption, .no-widow").forEach((el) => {
+        document.querySelectorAll("p, li, figcaption, .no-widow").forEach((el) => {
           const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
           let last: Text | null = null;
           while (walker.nextNode()) if ((walker.currentNode as Text).data.trim()) last = walker.currentNode as Text;
-          if (last) last.data = last.data.replace(/\s+(\S+)\s*$/, "\u00a0$1");
+          // Only for real sentences (4+ words) and short last words, so big titles can still wrap
+          const words = (el.textContent || "").trim().split(/\s+/);
+          const tail = words.slice(-2).join(" ");
+          if (last && words.length >= 4 && tail.length <= 18) last.data = last.data.replace(/\s+(\S+)\s*$/, "\u00a0$1");
         });
       }
 
