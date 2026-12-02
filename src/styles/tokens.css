@@ -16,10 +16,6 @@
   --theme-accent: #181818;
   --theme-scrim: rgba(0, 0, 0, 0.32);
 
-  /* Background grid: line color and square size */
-  --grid-line: rgba(24, 24, 24, 0.045);
-  --grid-size: 40px;
-
   /* ---------- Type (Figma: Site/*) ---------- */
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
