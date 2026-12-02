@@ -44,8 +44,8 @@
   --type-small-line: 1.45;
 
   /* ---------- Shape ---------- */
-  --radius-tile: 12px; /* same as the More work tiles */
-  --radius-card: 12px; /* one radius for every picture and card on the site */
+  --radius-tile: 0px; /* hard square edges (was 12px) */
+  --radius-card: 0px; /* one radius for every picture and card on the site (was 12px) */
   --radius-pill: 999px;
 
   /* ---------- Layout ---------- */
@@ -68,6 +68,6 @@
     --type-heading-size: 20px; /* Mobile/Heading: 20 / 1.3 */
     --type-heading-line: 1.3;
     --type-body-l-size: 17px; /* Mobile/Body L: 17 / 1.6 */
-    --radius-card: 12px;
+    --radius-card: 0px;
   }
 }
