@@ -1,5 +1,5 @@
 ---
-/** Sidebar mark: a hand making a peace sign. Waves once on hover. */
+/** Sidebar mark: a hand making a peace sign. Waves once when the page loads and on hover. */
 interface Props { href?: string; label?: string }
 const { href = "/", label = "Jordan Samson, home" } = Astro.props;
 ---
@@ -43,5 +43,7 @@ const { href = "/", label = "Jordan Samson, home" } = Astro.props;
       el.classList.add("spinning");
     });
     svg?.addEventListener("animationend", () => el.classList.remove("spinning"));
+    // Also wave once when the page loads (after the page has faded in)
+    setTimeout(() => el.classList.add("spinning"), 500);
   });
 </script>
