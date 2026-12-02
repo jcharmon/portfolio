@@ -31,10 +31,12 @@ const rest = ordered.slice(3);
         <TextLink href={site.email} external strong>Let’s talk</TextLink>
       </div>
     </div>
-    <nav class="socials" aria-label="Elsewhere">
-      <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>
-      <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>
-    </nav>
+    {(site.linkedin || site.instagram) && (
+      <nav class="socials" aria-label="Elsewhere">
+        {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
+        {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
+      </nav>
+    )}
   </Fragment>
 
   <div class="content">
@@ -66,10 +68,12 @@ const rest = ordered.slice(3);
     <MoreWork title={home.moreWork.title} text={home.moreWork.text} />
 
     <footer class="mobile-footer" data-reveal>
-      <nav class="socials" aria-label="Elsewhere">
-        <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>
-        <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>
-      </nav>
+      {(site.linkedin || site.instagram) && (
+        <nav class="socials" aria-label="Elsewhere">
+          {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
+          {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
+        </nav>
+      )}
     </footer>
   </div>
 </Base>
