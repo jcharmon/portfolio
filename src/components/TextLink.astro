@@ -50,11 +50,11 @@ const { href, external = false, arrow = true, size = "M", strong = false, box = 
   }
   .text-link.box .label { text-decoration: none; }
   @media (hover: hover) {
-    .text-link.box:hover svg {
+    .text-link.box:hover :global(svg) {
       transform: translate(3px, -3px);
     }
   }
-  .text-link.box:focus-visible svg { transform: translate(3px, -3px); }
+  .text-link.box:focus-visible :global(svg) { transform: translate(3px, -3px); }
   @media (hover: hover) {
     .text-link:hover .label {
       text-decoration-color: transparent;
