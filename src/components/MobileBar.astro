@@ -73,6 +73,8 @@ const { variant } = Astro.props;
       align-items: center;
       justify-content: space-between;
       height: 68px;
+      /* Extra room above the peace sign on load; the bar still sticks to the very top once you scroll */
+      margin-top: 16px;
       padding: 0 var(--gutter);
       background: color-mix(in srgb, var(--theme-bg) 92%, transparent);
       backdrop-filter: saturate(1.4) blur(12px);
