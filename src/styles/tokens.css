@@ -17,7 +17,7 @@
   --theme-scrim: rgba(0, 0, 0, 0.32);
 
   /* ---------- Type (Figma: Site/*) ---------- */
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Display: 56 / 1.1 / -2% */
   --type-display-size: 56px;
