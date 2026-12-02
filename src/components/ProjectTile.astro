@@ -124,9 +124,9 @@ const large = Astro.props.large ?? false;
       transform: translateY(-6px);
       box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.22);
     }
-    .link:hover .title :global(.arrow) { animation: arrow-out-in 520ms var(--ease-out); }
+    .link:hover .title :global(.arrow) { transform: translate(3px, -3px); }
   }
-  .link:focus-visible .title :global(.arrow) { animation: arrow-out-in 520ms var(--ease-out); }
+  .link:focus-visible .title :global(.arrow) { transform: translate(3px, -3px); }
   @media (prefers-reduced-motion: reduce) {
     .link:hover .box { transform: none; }
     :global(.js) .box:not(.is-loaded) > :global(:first-child) { transform: none; filter: none; }

@@ -51,11 +51,10 @@ const { href, external = false, arrow = true, size = "M", strong = false, box = 
   .text-link.box .label { text-decoration: none; }
   @media (hover: hover) {
     .text-link.box:hover svg {
-      transform: none;
-      animation: arrow-out-in 520ms var(--ease-out);
+      transform: translate(3px, -3px);
     }
   }
-  .text-link.box:focus-visible svg { animation: arrow-out-in 520ms var(--ease-out); }
+  .text-link.box:focus-visible svg { transform: translate(3px, -3px); }
   @media (hover: hover) {
     .text-link:hover .label {
       text-decoration-color: transparent;

@@ -168,20 +168,15 @@ a {
 video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 video::-webkit-media-controls { display: none !important; }
 
-/* Arrow hover: the arrow slips out the top right of its box and slides back in from the bottom left.
+/* Arrow hover: a small nudge up and to the right.
    Used by the black title boxes on the case study tiles and the black "Let’s talk" button. */
 .arrow-clip {
   display: inline-flex;
-  overflow: hidden;
   flex: none;
 }
-@keyframes arrow-out-in {
-  0% { transform: translate(0, 0); }
-  45% { transform: translate(120%, -120%); }
-  46% { transform: translate(-120%, 120%); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(0, 0); }
+.arrow-clip svg {
+  transition: transform 220ms var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
-  .arrow-clip svg { animation: none !important; }
+  .arrow-clip svg { transition: none; transform: none !important; }
 }
