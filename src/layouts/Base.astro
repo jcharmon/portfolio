@@ -22,6 +22,15 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      /* Font preview: ?font=geist / ?font=dm-sans / ?font=inter, remembered while you click around */
+      (function () {
+        var ok = ["inter", "geist", "dm-sans"], f = new URLSearchParams(location.search).get("font");
+        try { if (ok.indexOf(f) > -1) localStorage.setItem("font", f); else f = localStorage.getItem("font"); } catch (e) {}
+        if (ok.indexOf(f) < 0) f = "inter";
+        document.documentElement.dataset.font = f;
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -94,6 +103,16 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
       for (const ev of ["touchstart", "pointerdown", "scroll", "keydown"]) {
         window.addEventListener(ev, playAll, { passive: true, once: true });
       }
+    </script>
+    <nav class="font-switch" aria-label="Font preview">
+      <a href="?font=inter" data-f="inter">Inter</a>
+      <a href="?font=geist" data-f="geist">Geist</a>
+      <a href="?font=dm-sans" data-f="dm-sans">DM Sans</a>
+    </nav>
+    <script is:inline>
+      document.querySelectorAll(".font-switch a").forEach(function (a) {
+        a.setAttribute("aria-current", String(a.dataset.f === document.documentElement.dataset.font));
+      });
     </script>
   </body>
 </html>

@@ -1,4 +1,7 @@
 @import "@fontsource-variable/inter";
+/* Font preview only: Geist and DM Sans, picked with ?font=geist or ?font=dm-sans (or the switcher at the bottom left) */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/dm-sans";
 @import "./tokens.css";
 
 *,
@@ -180,3 +183,22 @@ video::-webkit-media-controls { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .arrow-clip svg { transition: none; transform: none !important; }
 }
+
+/* Font preview */
+html[data-font="geist"] { --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[data-font="dm-sans"] { --font-sans: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.font-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  background: #000;
+  font: 600 13px/1 system-ui, -apple-system, sans-serif;
+}
+.font-switch a {
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+.font-switch a[aria-current="true"] { color: #fff; background: #333; }
