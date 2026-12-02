@@ -8,4 +8,7 @@ export const site = {
   // TODO: put your resume PDF in the /public folder as resume.pdf
   resume: "/resume.pdf",
   location: "Made in Dallas, TX.",
+  // TODO: Jordan's real profile links
+  linkedin: "#linkedin",
+  instagram: "#instagram",
 };
