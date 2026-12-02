@@ -32,7 +32,7 @@ export const projects: Project[] = [
   {
     slug: "bobbie",
     title: "Bobbie",
-    summary: "Shaking the formula stigma, one parent at a time. A portal and emails that drove $3.6M in year one.",
+    summary: "Helped establish Bobbie as the first DTC infant formula company in the US, on a mission to shake the stigma around how we feed our babies.",
     ready: true,
   },
   {
