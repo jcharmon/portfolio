@@ -22,7 +22,7 @@ const rest = ordered.slice(3);
 
   <Fragment slot="sidebar">
     <div class="side-top">
-      <div data-reveal><Smiley /></div>
+      <div class="side-mark" data-reveal><Smiley /></div>
       <div class="intro" data-reveal>
         <h1 class="t-heading">{home.greeting.map((line) => <span>{line}</span>)}</h1>
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
@@ -74,6 +74,8 @@ const rest = ordered.slice(3);
     flex-direction: column;
     gap: 32px;
   }
+  /* 24px between the peace sign and the greeting (the rest stays 32px) */
+  .side-mark { margin-bottom: -8px; }
   .intro {
     display: flex;
     flex-direction: column;
