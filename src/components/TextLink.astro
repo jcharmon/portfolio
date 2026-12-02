@@ -8,16 +8,18 @@ interface Props {
   size?: "S" | "M";
   /** Semibold, same weight as the case study tile titles */
   strong?: boolean;
+  /** Solid black box button (same as the title boxes on the case study tiles) */
+  box?: boolean;
 }
-const { href, external = false, arrow = true, size = "M", strong = false } = Astro.props;
+const { href, external = false, arrow = true, size = "M", strong = false, box = false } = Astro.props;
 ---
 <a
-  class:list={["text-link", size === "S" ? "t-small" : "t-body", { strong }]}
+  class:list={["text-link", size === "S" ? "t-small" : "t-body", { strong: strong || box, box }]}
   href={href}
   {...(external ? { target: "_blank", rel: "noopener" } : {})}
 >
   <span class="label"><slot /></span>
-  {arrow && <Icon name="arrow-up-right" size={20} />}
+  {arrow && (box ? <span class="arrow-clip"><Icon name="arrow-up-right" size={20} /></span> : <Icon name="arrow-up-right" size={20} />)}
 </a>
 
 <style>
@@ -39,6 +41,21 @@ const { href, external = false, arrow = true, size = "M", strong = false } = Ast
   .text-link svg {
     transition: transform var(--dur-fast) var(--ease-out);
   }
+  /* Black box button */
+  .text-link.box {
+    gap: 12px;
+    padding: 10px 16px;
+    background: #000;
+    color: #fff;
+  }
+  .text-link.box .label { text-decoration: none; }
+  @media (hover: hover) {
+    .text-link.box:hover svg {
+      transform: none;
+      animation: arrow-out-in 520ms var(--ease-out);
+    }
+  }
+  .text-link.box:focus-visible svg { animation: arrow-out-in 520ms var(--ease-out); }
   @media (hover: hover) {
     .text-link:hover .label {
       text-decoration-color: transparent;
