@@ -51,6 +51,17 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
       import { startMotion } from "../scripts/motion";
       startMotion();
 
+      // No widows (backs up CSS text-wrap: pretty, which older Safari lacks): glue the
+      // last two words of each paragraph and heading together with a non-breaking space
+      {
+        document.querySelectorAll("h1, h2, h3, h4, p, li, figcaption, .no-widow").forEach((el) => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let last: Text | null = null;
+          while (walker.nextNode()) if ((walker.currentNode as Text).data.trim()) last = walker.currentNode as Text;
+          if (last) last.data = last.data.replace(/\s+(\S+)\s*$/, "\u00a0$1");
+        });
+      }
+
       // Back-to-top button: appears after scrolling about one screen down
       const toTop = document.querySelector<HTMLButtonElement>(".to-top");
       if (toTop) {
