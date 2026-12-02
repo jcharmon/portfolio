@@ -64,6 +64,13 @@ const { variant } = Astro.props;
   .mobile-bar {
     display: none;
   }
+  /* "Let’s talk" matches the sidebar link rows: no underline, arrow nudges up-right like the tile titles */
+  .links :global(.label) { text-decoration: none; }
+  .links :global(svg) { transition: transform 220ms var(--ease-out); }
+  @media (hover: hover) {
+    .links :global(.text-link:hover svg) { transform: translate(3px, -3px); }
+  }
+  .links :global(.text-link:focus-visible svg) { transform: translate(3px, -3px); }
   @media (max-width: 1023px) {
     .mobile-bar {
       position: sticky;
