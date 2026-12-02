@@ -21,7 +21,7 @@ const [back, middle, front] = offline.tile.photos;
   .offline-media {
     position: absolute;
     inset: 0;
-    background: #eeeeec;
+    background: #242424; /* Figma: Media / Meet me offline (dark) */
     container-type: inline-size;
     display: flex;
     align-items: center;
@@ -37,7 +37,9 @@ const [back, middle, front] = offline.tile.photos;
     position: absolute;
     width: calc(var(--u) * 167.5);
     height: calc(var(--u) * 124.8);
-    border-radius: calc(var(--u) * 16);
+    border-radius: calc(var(--u) * 4);
+    border: calc(var(--u) * 1.5) solid #fff;
+    box-sizing: border-box;
     overflow: hidden;
     transform-origin: 0 0;
     box-shadow: 0 calc(var(--u) * 12) calc(var(--u) * 28) calc(var(--u) * -4) rgba(0, 0, 0, 0.45);

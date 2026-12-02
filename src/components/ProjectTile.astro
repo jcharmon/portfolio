@@ -33,13 +33,11 @@ const large = Astro.props.large ?? false;
     {project ? <TileMedia slug={project.slug} eager={Astro.props.eager} large={large} /> : <slot />}
     {dim && <div class="hover-dim" aria-hidden="true"></div>}
     <div class="edge" aria-hidden="true"></div>
+    {href && <span class="arrow-chip" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>}
   </div>
   <div class="caption">
-    <p class="title t-body-strong">
-      <span>{title}</span>
-      {href && <Icon name="arrow-up-right" size={20} class="arrow" />}
-    </p>
-    <p class="summary t-body muted">{summary}</p>
+    {/* Name and summary run together: "RadPad. Took leases and..." */}
+    <p class="t-body"><span class="title t-body-strong">{title}.</span> <span class="summary muted">{summary}</span></p>
   </div>
 </Tag>
 
@@ -100,12 +98,20 @@ const large = Astro.props.large ?? false;
     flex-direction: column;
     gap: 4px;
   }
-  .title {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .title :global(.arrow) {
+  /* Hover arrow sits on the picture, top right */
+  .arrow-chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.94);
+    color: #181818;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     opacity: 0;
     transform: translate(-4px, 4px);
     transition: opacity var(--dur-fast), transform var(--dur-med) var(--ease-out);
@@ -126,9 +132,9 @@ const large = Astro.props.large ?? false;
       box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.22);
     }
     .link:hover .box > :global(:first-child) { transform: scale(1.025); }
-    .link:hover .title :global(.arrow) { opacity: 1; transform: none; }
+    .link:hover .arrow-chip { opacity: 1; transform: none; }
   }
-  .link:focus-visible .title :global(.arrow) { opacity: 1; transform: none; }
+  .link:focus-visible .arrow-chip { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .link:hover .box,
     .link:hover .box > :global(:first-child) { transform: none; }
