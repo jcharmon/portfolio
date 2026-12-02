@@ -37,7 +37,7 @@ const bobbie: CaseStudy = {
   hero: {
     kind: "image",
     image: hero,
-    aspect: "4 / 3",
+    aspect: "880 / 560",
     alt: "A mom holding her baby close",
   },
   blocks: [

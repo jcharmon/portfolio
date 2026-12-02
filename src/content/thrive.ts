@@ -34,6 +34,7 @@ const thrive: CaseStudy = {
   hero: {
     kind: "image",
     image: hero,
+    aspect: "880 / 560",
     alt: "Thrive Mobile brand board: the My plan screen, people on their phones, the Thrive Guide chat bar, the logo, three onboarding screens, a doctor, the Thrive app icon on a home screen and the loading animation",
   },
   blocks: [

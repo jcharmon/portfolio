@@ -45,7 +45,7 @@ const googleFi: CaseStudy = {
   hero: {
     kind: "image",
     image: hero,
-    aspect: "4 / 3",
+    aspect: "880 / 560",
     alt: "A man laughing on a call, with the Google Fi app on a phone and the sign-up page in a browser",
   },
   blocks: [
