@@ -1,0 +1,59 @@
+---
+/**
+ * Figma sidebar "Links" (direction B · Index list): full-width rows with the label
+ * on the left, an arrow on the right and a fine dotted rule between rows.
+ * The arrow nudges up-right on hover, same as the case study title boxes.
+ * A row with no URL yet still shows, it just doesn't link anywhere.
+ */
+import Icon from "./Icon.astro";
+interface Props {
+  items: { label: string; href?: string; external?: boolean }[];
+  label?: string;
+}
+const { items, label = "Links" } = Astro.props;
+---
+<nav class="link-list" aria-label={label}>
+  {items.map((item) =>
+    item.href ? (
+      <a
+        class="row t-body-strong"
+        href={item.href}
+        {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+      >
+        <span>{item.label}</span>
+        <span class="arrow-clip"><Icon name="arrow-up-right" size={20} /></span>
+      </a>
+    ) : (
+      <a class="row t-body-strong" aria-disabled="true">
+        <span>{item.label}</span>
+        <span class="arrow-clip"><Icon name="arrow-up-right" size={20} /></span>
+      </a>
+    )
+  )}
+</nav>
+
+<style>
+  .link-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 0;
+    color: var(--theme-text);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  /* Fine dotted rule under every row but the last (1px dots, one every 3px, like the sidebar divider) */
+  .row:not(:last-child) {
+    background: linear-gradient(to right, #1a1a1a 1px, transparent 1px) left bottom / 3px 1px repeat-x;
+  }
+  @media (hover: hover) {
+    .row:hover :global(svg) { transform: translate(3px, -3px); }
+  }
+  .row:focus-visible :global(svg) { transform: translate(3px, -3px); }
+</style>
