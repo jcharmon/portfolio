@@ -38,7 +38,7 @@ const large = Astro.props.large ?? false;
       {href && <span class="arrow-clip"><Icon name="arrow-up-right" size={20} class="arrow" /></span>}
     </p>
   </div>
-  <p class="caption summary t-body muted">{summary}</p>
+  {summary && <p class="caption summary t-body muted">{summary}</p>}
 </Tag>
 
 <style>

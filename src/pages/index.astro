@@ -54,7 +54,7 @@ const rest = ordered.slice(3);
       <!-- Then two across -->
       <div class="grid">
         {rest.map((p) => <ProjectTile project={p} />)}
-        <ProjectTile href="/offline" title={offline.tile.title} summary={offline.tile.summary} dim={false}>
+        <ProjectTile href="/offline" title={offline.tile.title} dim={false}>
           <OfflineTileMedia />
         </ProjectTile>
       </div>
