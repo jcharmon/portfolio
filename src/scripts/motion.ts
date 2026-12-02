@@ -33,7 +33,8 @@ function reveal() {
 
 function loaders() {
   document.querySelectorAll<HTMLElement>("[data-loader]").forEach((box) => {
-    const imgs = Array.from(box.querySelectorAll("img"));
+    // Only pictures that are showing (a tile can hold a second picture for another screen size)
+    const imgs = Array.from(box.querySelectorAll("img")).filter((img) => img.getClientRects().length > 0);
     let pending = imgs.filter((img) => !(img.complete && img.naturalWidth > 0)).length;
     if (pending === 0) {
       box.classList.add("is-loaded");

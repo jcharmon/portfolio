@@ -10,6 +10,12 @@ import { offline } from "../content/offline";
 import { projects } from "../content/projects";
 import { home } from "../content/home";
 import { site } from "../content/site";
+
+// Home order (preview): big OPM, then Thrive and Google Fi stacked; then RadPad + NextNav, Bobbie + Meet me offline
+const order = ["opm", "thrive", "google-fi", "radpad", "nextnav", "bobbie"];
+const ordered = order.map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
+const top = ordered.slice(0, 3);
+const rest = ordered.slice(3);
 ---
 <Base>
   <MobileBar slot="topbar" variant="top" />
@@ -45,11 +51,11 @@ import { site } from "../content/site";
     <section aria-label="Selected work" class="grid-wrap">
       <!-- Row 1: one big case study on the left, two smaller ones stacked on the right -->
       <div class="feature">
-        {projects.slice(0, 3).map((p, i) => <ProjectTile project={p} eager large={i === 0} />)}
+        {top.map((p, i) => <ProjectTile project={p} eager large={i === 0} />)}
       </div>
       <!-- Then two across -->
       <div class="grid">
-        {projects.slice(3).map((p) => <ProjectTile project={p} />)}
+        {rest.map((p) => <ProjectTile project={p} />)}
         <ProjectTile href="/offline" title={offline.tile.title} summary={offline.tile.summary} dim={false}>
           <OfflineTileMedia />
         </ProjectTile>
@@ -86,7 +92,7 @@ import { site } from "../content/site";
     padding: 64px 76px 120px;
   }
   .grid-wrap {
-    container-type: inline-size;
+    container: home-grid / inline-size;
     display: flex;
     flex-direction: column;
     gap: 40px;
@@ -96,29 +102,52 @@ import { site } from "../content/site";
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  @container (min-width: 600px) {
-    .grid-wrap { gap: 48px; }
+  /* OPM has a square-ish picture for the big desktop tile and a 4:3 one everywhere else */
+  .feature :global(.media .tall) { display: none; }
+  /* Side-by-side tiles use the same 16px gap as the More work grid */
+  @container home-grid (min-width: 600px) {
     .grid, .feature {
       grid-template-columns: 1fr 1fr;
-      gap: 48px 40px;
+      gap: 40px 16px;
     }
     /* Medium screens: the big tile takes the full row, the two smaller ones sit under it */
     .feature > :global(.large) { grid-column: 1 / -1; }
   }
-  /* Wide enough: big tile on the left (about 2/3), two smaller tiles stacked on the right.
-     The column split keeps the big picture close to its 4:3 shape so nothing gets cut off. */
-  @container (min-width: 720px) {
+  /* Wide enough: big tile on the left (about 2/3), Thrive and Google Fi stacked on the right.
+     Rows: [Thrive tile] [40px] [Google Fi picture] [captions]. The big picture spans the first
+     three rows, so its bottom lines up with the Google Fi picture and the two captions share a line. */
+  @container home-grid (min-width: 720px) {
     .feature {
       grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-      gap: 32px 32px;
+      grid-template-rows: auto 40px auto auto;
+      gap: 0 16px;
     }
+    .feature > :global(.tile) {
+      display: grid;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+    .feature > :global(.tile .caption) { padding-top: 14px; }
     .feature > :global(.large) {
       grid-column: 1;
-      grid-row: 1 / span 2;
+      grid-row: 1 / 5;
     }
-    /* The two smaller tiles show just the project name, like the reference,
-       so the pair stays the same height as the big picture */
-    .feature > :global(.tile:not(.large) .summary) { display: none; }
+    .feature > :global(.large .box) {
+      grid-row: 1 / 4;
+      aspect-ratio: auto;
+    }
+    .feature > :global(.large .caption) { grid-row: 4; }
+    .feature :global(.media .tall) { display: block; }
+    .feature :global(.media .wide) { display: none; }
+    .feature > :global(.tile:nth-child(2)) {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+    }
+    .feature > :global(.tile:nth-child(3)) {
+      grid-column: 2;
+      grid-row: 3 / 5;
+    }
   }
 
   .content > :global(.more-work) { margin-top: 120px; }

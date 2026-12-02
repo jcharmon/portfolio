@@ -137,18 +137,4 @@ const large = Astro.props.large ?? false;
   @media (max-width: 1023px) {
     .box { aspect-ratio: 4 / 3; }
   }
-  /* Big tile beside two stacked tiles: the picture fills the height of that pair.
-     The home grid sets the column split so this stays close to 4:3 and only
-     trims a sliver of background, never the logo or screens. */
-  @container (min-width: 720px) {
-    .large .box {
-      aspect-ratio: auto;
-      flex: 1;
-      min-height: 0;
-    }
-    /* Name and summary share one line under the big picture, like the reference */
-    .large .caption { display: block; }
-    .large .title { display: inline-flex; margin-right: 2px; }
-    .large .summary { display: inline; }
-  }
 </style>
