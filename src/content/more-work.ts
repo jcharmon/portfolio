@@ -249,7 +249,7 @@ const items = {
   otter: {
     title: "Otter",
     description: "A Care Team for a family’s favorite sitters.",
-    size: [846, 1261],
+    size: [787, 1173],
     media: { kind: "image", src: "tile-otter-care-team.jpg" },
     popup: {
       project: "Otter",
