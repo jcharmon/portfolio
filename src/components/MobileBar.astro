@@ -26,7 +26,7 @@ const { variant } = Astro.props;
         All work
       </a>
       <nav class="links" aria-label="Contact">
-        <TextLink href={site.email} external strong>Let’s talk</TextLink>
+        <TextLink href={site.email} external>Let’s talk</TextLink>
       </nav>
     </>
   )}
@@ -87,6 +87,8 @@ const { variant } = Astro.props;
       backdrop-filter: saturate(1.4) blur(12px);
       -webkit-backdrop-filter: saturate(1.4) blur(12px);
     }
+    /* Home page: the peace sign bar scrolls away with the page (only case studies keep it stuck) */
+    .mobile-bar.bar-top { position: relative; }
   }
   .links {
     display: flex;
