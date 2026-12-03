@@ -22,7 +22,9 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
