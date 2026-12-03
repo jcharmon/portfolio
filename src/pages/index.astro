@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import MobileBar from "../components/MobileBar.astro";
 import Smiley from "../components/Smiley.astro";
-import TextLink from "../components/TextLink.astro";
+import LinkList from "../components/LinkList.astro";
 import ProjectTile from "../components/ProjectTile.astro";
 import OfflineTileMedia from "../components/OfflineTileMedia.astro";
 import MoreWork from "../components/MoreWork.astro";
@@ -27,16 +27,16 @@ const rest = ordered.slice(3);
         <h1 class="t-heading">{home.greeting.map((line) => <span>{line}</span>)}</h1>
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
-      <div class="links" data-reveal>
-        <TextLink href={site.email} external strong>Let’s talk</TextLink>
+      <div class="side-links" data-reveal>
+        <LinkList
+          items={[
+            { label: "Let’s talk", href: site.email, external: true },
+            { label: "LinkedIn", href: site.linkedin, external: true },
+            { label: "Instagram", href: site.instagram, external: true },
+          ]}
+        />
       </div>
     </div>
-    {(site.linkedin || site.instagram) && (
-      <nav class="socials" aria-label="Elsewhere">
-        {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
-        {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
-      </nav>
-    )}
   </Fragment>
 
   <div class="content">
@@ -47,7 +47,13 @@ const rest = ordered.slice(3);
         {home.intro.map((p) => <p class="t-body">{p}</p>)}
       </div>
       <div class="links" data-reveal data-bar-trigger>
-        <TextLink href={site.email} external strong>Let’s talk</TextLink>
+        <LinkList
+          items={[
+            { label: "Let’s talk", href: site.email, external: true },
+            { label: "LinkedIn", href: site.linkedin, external: true },
+            { label: "Instagram", href: site.instagram, external: true },
+          ]}
+        />
       </div>
     </div>
 
@@ -67,14 +73,6 @@ const rest = ordered.slice(3);
 
     <MoreWork title={home.moreWork.title} text={home.moreWork.text} />
 
-    <footer class="mobile-footer" data-reveal>
-      {(site.linkedin || site.instagram) && (
-        <nav class="socials" aria-label="Elsewhere">
-          {site.linkedin && <TextLink href={site.linkedin} external size="S" strong arrow={false}>LinkedIn</TextLink>}
-          {site.instagram && <TextLink href={site.instagram} external size="S" strong arrow={false}>Instagram</TextLink>}
-        </nav>
-      )}
-    </footer>
   </div>
 </Base>
 
@@ -86,20 +84,15 @@ const rest = ordered.slice(3);
   }
   /* 24px between the peace sign and the greeting (the rest stays 32px) */
   .side-mark { margin-bottom: -8px; }
+  /* Link rows sit 24px under the intro (Figma direction B) */
+  .side-links { margin-top: -8px; }
   .intro {
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
   .intro h1 span { display: block; }
-  .links {
-    display: flex;
-    gap: 24px;
-  }
-  .socials {
-    display: flex;
-    gap: 18px;
-  }
+  .links { display: block; }
 
   .content {
     max-width: 1040px;
@@ -165,7 +158,7 @@ const rest = ordered.slice(3);
   }
 
   .content > :global(.more-work) { margin-top: 120px; }
-  .mobile-intro, .mobile-footer { display: none; }
+  .mobile-intro { display: none; }
 
   @media (max-width: 1279px) {
     .content { padding: 64px 48px 120px; }
@@ -177,18 +170,17 @@ const rest = ordered.slice(3);
       flex-direction: column;
       gap: 56px;
     }
-    .mobile-intro, .mobile-footer {
+    .mobile-intro {
       display: flex;
       flex-direction: column;
     }
-    .mobile-intro { gap: 32px; }
+    .mobile-intro { gap: 24px; }
     /* Bigger greeting on phones and tablets (was 20px) */
     .mobile-intro h1 {
       font-size: 28px;
       line-height: 1.2;
       letter-spacing: -0.01em;
     }
-    .mobile-footer { padding-top: 8px; }
     .content > :global(.more-work) { margin-top: 24px; }
   }
   @media (max-width: 599px) {
