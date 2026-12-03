@@ -246,6 +246,25 @@ const items = {
       ],
     },
   },
+  otter: {
+    title: "Otter",
+    description: "A Care Team for a family’s favorite sitters.",
+    size: [787, 1173],
+    media: { kind: "image", src: "tile-otter-care-team.jpg" },
+    popup: {
+      project: "Otter",
+      title: "My Care Team",
+      description:
+        "Families come back to the sitters they already know and trust. I designed the Care Team page to keep those sitters in one place, so bookings go to them first and parents can tell Otter what to look for in the next one.",
+      slides: [
+        {
+          kind: "image",
+          src: "s-otter-care-team.jpg",
+          alt: "The My Care Team page for Otter in a phone, with a favorite sitter and a prompt to describe the right match",
+        },
+      ],
+    },
+  },
 } satisfies Record<string, MoreWorkItem>;
 
 const gocardStaggered: MoreWorkItem = {
@@ -276,7 +295,7 @@ export const moreWork: Row[] = [
   [{ span: 3, tiles: [gocardStaggered] }],
   [
     { span: 2, tiles: [items.vooma] },
-    { span: 1, tiles: [soon("s-lk-2.jpg")] },
+    { span: 1, tiles: [items.otter] },
   ],
   [
     { span: 1, tiles: [soon("s-vibe-8.jpg")] },

@@ -207,7 +207,9 @@ const label = (i: MoreWorkItem) => (i.popup ? `${i.title}: ${i.description} Open
             if (t.classList.contains("soon")) continue;
             if (wide) {
               list.append(t);
-              pair = null;
+              // A pair with only one tile so far stays open, so the next small tiles
+              // join it instead of leaving an empty half next to it
+              if (pair && h[1] > 0) pair = null;
               continue;
             }
             if (!pair) {
