@@ -13,12 +13,12 @@ import mapping3 from "../assets/opm/mapping-3.jpg";
 import retirementMap from "../assets/opm/retirement-map.png";
 import retirementFlow from "../assets/opm/retirement-flow.png";
 import permutations from "../assets/opm/permutations.png";
-import team1 from "../assets/opm/team-1.jpg";
-import team2 from "../assets/opm/team-2.jpg";
+import goingUnderground from "../assets/opm/going-underground.jpg";
 import caseReview from "../assets/opm/case-review.png";
 import sixMonths from "../assets/opm/six-months-instant.jpg";
 import portal from "../assets/opm/portal-screenshot.png";
 import tweet from "../assets/opm/tweet-card.png";
+import annuityEstimate from "../assets/opm/annuity-estimate.jpg";
 
 const opm: CaseStudy = {
   slug: "opm",
@@ -78,11 +78,8 @@ const opm: CaseStudy = {
     },
     {
       type: "media",
-      layout: "pair",
-      images: [
-        { src: team1, alt: "The team working alongside OPM specialists in their office" },
-        { src: team2, alt: "The team outside the Iron Mountain records facility" },
-      ],
+      layout: "single",
+      images: [{ src: goingUnderground, alt: "The team working alongside OPM retirement specialists at the underground records facility" }],
       lead: "Going underground.",
       caption: [
         "To understand the other side of retirement, we traveled to Boyers, Pennsylvania, home to OPM’s underground retirement records facility. Seeing the physical infrastructure behind federal retirement made the problem tangible in a way no process diagram could.",
@@ -92,7 +89,7 @@ const opm: CaseStudy = {
       type: "media",
       layout: "single",
       images: [{ src: retirementMap, alt: "A large flow diagram of every step in a retirement application" }],
-      lead: "Mapping the flow.",
+      lead: "Making sense of it all.",
       caption: [
         "We traced every retirement path, from early voluntary to death in service, through each step of the application. We learned the rules, found where pulling a retirement package together got tedious, and saw how information bounced between systems. Once we understood the full picture, we knew where to simplify and where to add a human touch.",
       ],
@@ -103,8 +100,22 @@ const opm: CaseStudy = {
       images: [{ src: retirementFlow, alt: "The new retirement application on desktop and the confirmation screen on a phone" }],
       lead: "Designing for one of life’s biggest transitions.",
       caption: [
-        "Behind every retirement application is someone who has been planning this moment for decades. We didn’t want to simply recreate a paper form on a screen. We wanted to create an experience that helped people make informed decisions about their future. Wherever possible, we brought existing government data into the application, reducing the amount of information employees needed to provide themselves.",
-        "We translated complicated retirement policies into approachable language, introduced contextual guidance and designed a live annuity estimator so employees could understand the financial implications of their choices as they made them. We wanted people to finish their application feeling cared for, not processed.",
+        "Behind every retirement application is someone who has been planning this moment for decades. We didn’t want to simply recreate a paper form on a screen. We wanted to create an experience that helped people make informed decisions about their future. We wanted people to finish their application feeling cared for, not processed.",
+      ],
+    },
+    {
+      type: "media",
+      layout: "single",
+      images: [{ src: annuityEstimate, alt: "A phone showing the live annuity estimate opening to break down gross annuity, deductions and the survivor benefit" }],
+      video: {
+        src: "/videos/opm-annuity-estimate.mp4",
+        poster: "/videos/opm-annuity-estimate-poster.jpg",
+        clip: [0, 0, 880, 560],
+        frame: [0, 0, 880, 560],
+      },
+      lead: "See the impact of every decision.",
+      caption: [
+        "Retirement shouldn’t involve making life-changing financial decisions without understanding their consequences. We designed a live annuity estimator that allowed employees to see how their benefit elections could affect their monthly retirement income as they made them.",
       ],
     },
     {
@@ -121,7 +132,7 @@ const opm: CaseStudy = {
       type: "media",
       layout: "single",
       images: [{ src: caseReview, alt: "The rebuilt case review tool showing a summary and documents side by side" }],
-      lead: "Rebuilding their review tool.",
+      lead: "Designing for the people behind the process.",
       caption: [
         "Submitting an application was only half the problem. Someone still had to review it. We learned to review a retirement case ourselves, following the same steps as OPM’s specialists, and saw where their time went: hunting for records, comparing documents, retyping information and applying complex rules. They didn’t need to be replaced by technology. They needed better technology.",
         "So we redesigned the review tool around how they actually worked. We brought information into one place, added side-by-side document review and explored automation and AI-assisted verification. The simplest changes mattered most: fewer screens, less retyping and faster access to what they needed to decide. Every step we removed gave specialists more time for the cases that truly needed their expertise.",
