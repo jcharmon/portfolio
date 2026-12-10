@@ -22,10 +22,11 @@ import tweet from "../assets/opm/tweet-card.png";
 
 const opm: CaseStudy = {
   slug: "opm",
-  title: "OPM Retirements",
+  title: "Retiring the paper era",
   summary:
-    "Helped modernize how America’s federal workforce retires, turning a paper process that took months into a digital one measured in days.",
+    "Modernized how America’s federal workforce retires, transforming a decades-old paper process into a digital experience. What once took months, now takes days.",
   meta: [
+    { label: "Client", value: ["U.S. Office of Personnel Management"] },
     { label: "Year", value: ["2025 – 2026"] },
     { label: "Role", value: ["Product design", "User research"] },
     {
@@ -45,24 +46,20 @@ const opm: CaseStudy = {
   blocks: [
     {
       type: "text",
-      heading: "What is OPM?",
+      heading: "Could someone retire in six seconds?",
       paragraphs: [
-        "The Office of Personnel Management is the HR agency for the federal government. Its Retirement Services team handles retirement for 2.3 million federal employees, and for decades much of that work ran on paper, filed underground in a mine in Boyers, Pennsylvania.",
+        "The Office of Personnel Management (OPM) is essentially the HR agency for the federal government, overseeing retirement benefits for a workforce of 2.3 million federal employees.",
+        "For decades, retiring from the federal government meant filling out lengthy paper forms, navigating complicated benefit elections and waiting months for a pension to be finalized. Behind the scenes, thousands of specialists worked across disconnected systems, manually piecing together employment histories, interpreting retirement law and calculating benefits. Three previous modernization attempts failed.",
+        "I joined a small team with an ambitious goal: to bring federal retirement online and rethink how the entire system worked. But we wanted to push it further. Could someone retire in six seconds?",
       ],
     },
     {
       type: "text",
-      heading: "The task",
+      heading: "A system buried in decades of complexity.",
       paragraphs: [
-        "Retiring from the federal government could take more than six months on paper, and three past attempts to fix it had failed. I joined a small team to take it digital, designing the retirement application and the tools specialists use to review cases.",
-        "Our challenge: could someone retire in six seconds?",
-      ],
-    },
-    {
-      type: "text",
-      heading: "Why it’s hard",
-      paragraphs: [
-        "Every federal retiree is paid a pension every month for life, calculated from decades of retirement law and their exact service history. But that history was scattered across payroll, insurance and personnel systems that didn’t talk to each other, with older records still on paper in a mine in Pennsylvania. The rules weren’t written down in one place either. They lived in old tools and in the heads of a few experienced specialists. There was no simple way to calculate a pension. To pull this off, we first had to bring the right people, knowledge and data together in one place.",
+        "Calculating a federal pension requires an extraordinary amount of information. An employee’s salary history, years of service, military service, insurance elections and survivor benefits can all influence what they receive every month for the rest of their life.",
+        "Much of that information lived across disconnected government systems. Older records were stored hundreds of feet underground in a former limestone mine in Boyers, Pennsylvania. The knowledge needed to make sense of it was equally fragmented, embedded in legislation, legacy software and the minds of experienced retirement specialists.",
+        "Before we could design anything, we had to understand how it all fit together.",
       ],
     },
     {
@@ -73,9 +70,22 @@ const opm: CaseStudy = {
         { src: mapping2, alt: "A whiteboard covered in sticky notes mapping the retirement process" },
         { src: mapping3, alt: "A whiteboard sketch of the retirement system" },
       ],
-      lead: "Untangling the system.",
+      lead: "Learning from the people who knew it best.",
       caption: [
-        "Retirement touches dozens of departments, each with its own complicated workflows, we mapped where every piece of information came from and where it went. We broke down what an application consists of and the end-to-end process of retiring.",
+        "We spent time with the people responsible for making federal retirement work. We interviewed subject-matter experts, sat alongside retirement specialists and worked through complicated retirement scenarios with the people who had spent their careers understanding them.",
+        "Together, we began mapping the relationships between employees, HR departments, payroll providers and OPM. We traced where information originated, how it was verified, where it was duplicated and why certain decisions required human intervention. What initially appeared to be a complicated application was actually a much larger systems problem.",
+      ],
+    },
+    {
+      type: "media",
+      layout: "pair",
+      images: [
+        { src: team1, alt: "The team working alongside OPM specialists in their office" },
+        { src: team2, alt: "The team outside the Iron Mountain records facility" },
+      ],
+      lead: "Going underground.",
+      caption: [
+        "To understand the other side of retirement, we traveled to Boyers, Pennsylvania, home to OPM’s underground retirement records facility. Seeing the physical infrastructure behind federal retirement made the problem tangible in a way no process diagram could.",
       ],
     },
     {
@@ -91,30 +101,20 @@ const opm: CaseStudy = {
       type: "media",
       layout: "single",
       images: [{ src: retirementFlow, alt: "The new retirement application on desktop and the confirmation screen on a phone" }],
-      lead: "The retirement application.",
+      lead: "Designing for one of life’s biggest transitions.",
       caption: [
-        "Behind every application is someone who has planned this moment for decades, so we didn’t just put the paper form online. We pulled answers from existing government systems wherever we could, explained each choice in plain language and showed a live estimate of their pension along the way. We wanted retirees to finish feeling cared for, not processed.",
+        "Behind every retirement application is someone who has been planning this moment for decades. We didn’t want to simply recreate a paper form on a screen. We wanted to create an experience that helped people make informed decisions about their future. Wherever possible, we brought existing government data into the application, reducing the amount of information employees needed to provide themselves.",
+        "We translated complicated retirement policies into approachable language, introduced contextual guidance and designed a live annuity estimator so employees could understand the financial implications of their choices as they made them. We wanted people to finish their application feeling cared for, not processed.",
       ],
     },
     {
       type: "media",
       layout: "single",
       images: [{ src: permutations, alt: "Dozens of screens mapping every version of the application" }],
-      lead: "Designing for every version of the application.",
+      lead: "Designing for the exceptions, too.",
       caption: [
-        "No two retirements look the same. Military service, a disability claim, a surviving spouse: each one changes which questions apply and what comes next. We mapped every permutation of the form and learned what each question really meant, so the new experience could fully replace the old process, not just sit beside it.",
-      ],
-    },
-    {
-      type: "media",
-      layout: "pair",
-      images: [
-        { src: team1, alt: "The team working alongside OPM specialists in their office" },
-        { src: team2, alt: "The team outside the Iron Mountain records facility" },
-      ],
-      lead: "Working with the team.",
-      caption: [
-        "After an application is completed it needs to be reviewed, we sat beside the team and learned to review a retirement case ourselves, step by step. Watching them work showed us where the hours really went: retyping data, hunting through files and checking documents against each other.",
+        "No two retirements are exactly alike. Military service, a disability claim, a surviving spouse, decades of changing legislation can all influence someone’s path through the application. We mapped the different scenarios, working closely with subject-matter experts to understand which questions mattered, when they mattered and what happened downstream.",
+        "The goal was to make the experience feel simple without oversimplifying the rules that governed it. The digital application needed to replace the paper process, not become another option alongside it.",
       ],
     },
     {
@@ -123,7 +123,8 @@ const opm: CaseStudy = {
       images: [{ src: caseReview, alt: "The rebuilt case review tool showing a summary and documents side by side" }],
       lead: "Rebuilding their review tool.",
       caption: [
-        "With that understanding, we rebuilt the internal tool adjudicators use to review and process every retirement case. Some fixes brought in automation and AI-assisted review. Others were simple, like a side-by-side view for comparing documents.",
+        "Submitting an application was only half the problem. Someone still had to review it. We learned to review a retirement case ourselves, following the same steps as OPM’s specialists, and saw where their time went: hunting for records, comparing documents, retyping information and applying complex rules. They didn’t need to be replaced by technology. They needed better technology.",
+        "So we redesigned the review tool around how they actually worked. We brought information into one place, added side-by-side document review and explored automation and AI-assisted verification. The simplest changes mattered most: fewer screens, less retyping and faster access to what they needed to decide. Every step we removed gave specialists more time for the cases that truly needed their expertise.",
       ],
     },
     {
@@ -131,9 +132,11 @@ const opm: CaseStudy = {
       layout: "single",
       aspect: "880 / 560",
       images: [{ src: sixMonths, alt: "A teammate celebrating at their desk the moment a case was calculated instantly" }],
-      lead: "From six months to instant.",
+      lead: "The six-second moment.",
       caption: [
-        "With the application and review tool rebuilt, we asked whether some retirements could skip the wait entirely. The photo above captures the moment our system calculated a retirement case instantly and matched an experienced reviewer’s result. Today thousands of routine cases are decided automatically instead of taking six months or more, freeing adjudicators for the complex cases that truly need a person.",
+        "Once we had redesigned both sides of the experience, we could begin asking a bigger question. What if the government already had everything it needed to calculate someone’s retirement? Rather than sending every application through the same manual process, we could identify routine cases where the necessary information was already available and could be verified.",
+        "I’ll never forget the moment our system calculated a retirement case instantly and matched the result of an experienced adjudicator. It was a small moment in a very large project, but it represented something much bigger.",
+        "A process that once took months could, under the right conditions, happen in seconds.",
       ],
     },
     {
@@ -145,10 +148,11 @@ const opm: CaseStudy = {
         { src: portal, alt: "The retire.opm.gov portal home page" },
         { src: tweet, alt: "OPM’s post announcing the last day of paper retirement processing" },
       ],
-      lead: "Where we landed.",
+      lead: "The end of an era.",
       caption: [
         "Federal retirement ran on paper for decades. Now it’s digital from start to finish. Within two months of launching retire.opm.gov, nearly every agency had switched over and OPM stopped accepting paper applications. Retirees get a guided application filled in from records the government already has, adjudicators have a tool built around how they actually work, and thousands of routine cases are decided instantly.",
-        "The biggest lesson for me: real change comes from working side by side with the people you design for, learning the content as deeply as they do, and building relationships strong enough to earn their trust. I played a small part in a big team effort, and I’m grateful I got the chance to help change something that matters to millions of people.",
+        { lead: "What I’ll take with me.", text: "The most important thing I learned on this project had very little to do with technology. Real change comes from working alongside the people you design for. Learning their world deeply enough to ask better questions. Building relationships strong enough to earn their trust." },
+        "I played a small part in an extraordinary team effort, and I’m grateful to have helped change something that matters to millions of people.",
       ],
     },
   ],
