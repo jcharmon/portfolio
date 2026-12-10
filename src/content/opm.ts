@@ -127,6 +127,7 @@ const opm: CaseStudy = {
       video: {
         src: "/videos/opm-annuity-estimate.mp4",
         poster: "/videos/opm-annuity-estimate-poster.jpg",
+        gif: "/videos/opm-annuity-estimate.gif",
         clip: [0, 0, 880, 560],
         frame: [0, 0, 880, 560],
       },

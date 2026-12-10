@@ -46,7 +46,7 @@ export interface MediaBlock {
    * frame is where the video itself sits, both [left, top, width, height] in
    * Figma pixels on the 880 x 560 card.
    */
-  video?: { src: string; poster?: string; clip: [number, number, number, number]; frame: [number, number, number, number] };
+  video?: { src: string; poster?: string; /** Animated GIF used when the browser won't autoplay the video (e.g. iPhone Low Power Mode) */ gif?: string; clip: [number, number, number, number]; frame: [number, number, number, number] };
   /** Optional link shown under the caption, e.g. to a press article */
   link?: { label: string; href: string };
   /** Bold words that start the caption */
