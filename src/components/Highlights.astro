@@ -11,16 +11,16 @@ interface Props { block: HighlightsBlock }
 const { block } = Astro.props;
 const scroll = block.layout === "scroll";
 ---
-<section class:list={["highlights", { scroll }]} data-highlights>
-  <div class="head" data-reveal>
-    <h2 class="t-heading">{block.heading}</h2>
+<section class:list={["highlights", { scroll, plain: !block.heading && !scroll }]} data-highlights>
+  {(block.heading || scroll) && <div class="head" data-reveal>
+    {block.heading && <h2 class="t-heading">{block.heading}</h2>}
     {scroll && (
       <div class="arrows">
         <button type="button" class="arrow" data-dir="-1" aria-label="Previous highlight" disabled><Icon name="arrow-left" size={20} /></button>
         <button type="button" class="arrow" data-dir="1" aria-label="Next highlight"><Icon name="arrow-left" size={20} /></button>
       </div>
     )}
-  </div>
+  </div>}
   <div class="grid">
     {block.items.map((item) => (
       <figure class="item" data-reveal style={scroll && item.width ? `--w:${item.width}` : undefined}>
@@ -115,6 +115,8 @@ const scroll = block.layout === "scroll";
   }
   figcaption { padding: 0 16px; }
   figcaption strong { font-weight: 600; }
+  /* No heading: a two-up row inside a case study, captions flush like other media captions */
+  .plain figcaption { padding: 0; }
 
   /* Sideways-scrolling row */
   .scroll .grid {

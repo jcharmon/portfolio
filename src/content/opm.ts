@@ -11,10 +11,12 @@ import mapping1 from "../assets/opm/mapping-1.jpg";
 import mapping2 from "../assets/opm/mapping-2.jpg";
 import mapping3 from "../assets/opm/mapping-3.jpg";
 import retirementMap from "../assets/opm/retirement-map.png";
-import retirementFlow from "../assets/opm/retirement-flow.png";
+import retirementFlow from "../assets/opm/retirement-flow-blur.jpg";
+import serviceHistory from "../assets/opm/service-history-phone.jpg";
+import optionA from "../assets/opm/option-a-card.jpg";
 import permutations from "../assets/opm/permutations.png";
 import goingUnderground from "../assets/opm/going-underground.jpg";
-import caseReview from "../assets/opm/case-review.png";
+import caseReview from "../assets/opm/case-review-blur.jpg";
 import sixMonths from "../assets/opm/six-months-instant.jpg";
 import portal from "../assets/opm/portal-screenshot.png";
 import tweet from "../assets/opm/tweet-card.png";
@@ -41,7 +43,7 @@ const opm: CaseStudy = {
     kind: "image",
     image: hero,
     aspect: "880 / 560",
-    alt: "The new OPM insurance elections screen in a browser over a federal records room",
+    alt: "Rows of retirement file cabinets in the underground mine where OPM kept paper records",
   },
   blocks: [
     {
@@ -104,6 +106,21 @@ const opm: CaseStudy = {
       ],
     },
     {
+      type: "highlights",
+      items: [
+        {
+          image: { src: serviceHistory, alt: "A phone showing the service history screen, already filled in from OPM records" },
+          lead: "Reducing the burden.",
+          text: "The government already knows who you are. We pre-filled the application with existing records, so employees spent less time typing and more time reviewing what mattered.",
+        },
+        {
+          image: { src: optionA, alt: "A life insurance option card explaining Option A in plain language, with its monthly cost" },
+          lead: "Make the complicated feel approachable.",
+          text: "Retirement decisions can affect a family for life. We turned complex policy into plain language, with guidance right when people need it.",
+        },
+      ],
+    },
+    {
       type: "media",
       layout: "single",
       images: [{ src: annuityEstimate, alt: "A phone showing the live annuity estimate opening to break down gross annuity, deductions and the survivor benefit" }],
@@ -153,7 +170,7 @@ const opm: CaseStudy = {
     {
       type: "media",
       layout: "browser",
-      background: "#3c5276",
+      background: "#8a8a8a url(/images/opm-blur-bg.jpg) center / cover no-repeat",
       browserUrl: "retire.opm.gov/portal",
       images: [
         { src: portal, alt: "The retire.opm.gov portal home page" },

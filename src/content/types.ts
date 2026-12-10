@@ -58,7 +58,8 @@ export interface MediaBlock {
 /** A grid of small cards, each with a picture and a short caption */
 export interface HighlightsBlock {
   type: "highlights";
-  heading: string;
+  /** Optional: leave out for a plain two-up row of pictures with captions */
+  heading?: string;
   /**
    * grid: two columns (default)
    * scroll: one row you can scroll sideways, with arrow buttons by the heading.
