@@ -124,7 +124,7 @@ const opm: CaseStudy = {
       lead: "Rebuilding their review tool.",
       caption: [
         "Submitting an application was only half the problem. Someone still needed to review it. We learned how to review a retirement case ourselves, following the same steps as the specialists responsible for determining someone’s pension. We saw where their time went: searching for records, comparing documents, reentering information and applying complex rules. These weren’t people who needed to be replaced by technology. They needed better technology to support the work they were already doing.",
-        "Using what we learned, we redesigned the internal adjudication experience around the way they actually worked. We brought relevant information together, introduced side-by-side document review and explored opportunities for automation and AI-assisted verification.",
+        "Using what we learned from working alongside OPM specialists, we redesigned the internal adjudication experience around the way they actually worked. We brought relevant information together, introduced side-by-side document review and explored opportunities for automation and AI-assisted verification.",
         "Some of the most meaningful improvements were also the simplest: fewer screens, less retyping and easier access to the information needed to make a decision. Every unnecessary step we removed gave specialists more time to focus on the cases that genuinely needed their expertise.",
       ],
     },
