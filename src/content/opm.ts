@@ -43,7 +43,7 @@ const opm: CaseStudy = {
     kind: "image",
     image: hero,
     aspect: "880 / 560",
-    alt: "The new OPM insurance elections screen in a browser over a federal records room",
+    alt: "Rows of retirement file cabinets in the underground mine where OPM kept paper records",
   },
   blocks: [
     {
