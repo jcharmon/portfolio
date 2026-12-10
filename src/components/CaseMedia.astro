@@ -3,9 +3,6 @@
 import { Image } from "astro:assets";
 import type { MediaBlock } from "../content/types";
 import Icon from "./Icon.astro";
-import dotRed from "../assets/opm/dot-red.svg";
-import dotYellow from "../assets/opm/dot-yellow.svg";
-import dotGreen from "../assets/opm/dot-green.svg";
 
 interface Props { block: MediaBlock }
 const { block } = Astro.props;
@@ -102,9 +99,7 @@ const full = "(max-width: 1023px) calc(100vw - 32px), 880px";
     <div data-loader class="card browser-stage" style={`background:${block.background ?? "var(--theme-surface)"}`}>
       <div class="browser">
         <div class="chrome">
-          <img src={dotRed.src} alt="" width="9" height="9" />
-          <img src={dotYellow.src} alt="" width="9" height="9" />
-          <img src={dotGreen.src} alt="" width="9" height="9" />
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="url">{block.browserUrl}</span>
         </div>
         <div class="screen">
@@ -121,7 +116,11 @@ const full = "(max-width: 1023px) calc(100vw - 32px), 880px";
     {block.caption.map((p, i) => (
       <p>
         {i === 0 && block.lead && <strong>{block.lead} </strong>}
-        <span class="muted">{p}</span>
+        {typeof p === "string" ? (
+          <span class="muted">{p}</span>
+        ) : (
+          <><strong>{p.lead} </strong><span class="muted">{p.text}</span></>
+        )}
       </p>
     ))}
     {block.link && (
@@ -386,10 +385,10 @@ const full = "(max-width: 1023px) calc(100vw - 32px), 880px";
   }
   .browser {
     position: absolute;
-    left: 26.25%;
-    top: 9.64%;
+    left: 26.36%;
+    top: 10.54%;
     width: 68.18%;
-    aspect-ratio: 600 / 450;
+    aspect-ratio: 600 / 442;
     background: #fff;
     border-radius: 1.14cqi;
     overflow: hidden;
@@ -397,55 +396,55 @@ const full = "(max-width: 1023px) calc(100vw - 32px), 880px";
   }
   .chrome {
     position: relative;
-    height: 6.67%;
+    height: 4.98%;
     background: #f2f2f5;
     display: flex;
     align-items: center;
-    gap: 0.57cqi;
-    padding-left: 1.36cqi;
+    gap: 0.45cqi;
+    padding-left: 1.14cqi;
   }
-  .chrome img { width: 1.02cqi; height: auto; }
+  /* Grey window dots, like Figma */
+  .chrome .dot { width: 0.8cqi; height: 0.8cqi; border-radius: 50%; background: #c7c7c9; }
   .url {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 25cqi;
-    padding: 0.2cqi 0;
+    width: 20.45cqi;
+    padding: 0.1cqi 0;
     border-radius: 99px;
     background: #fff;
     color: #595961;
-    font-size: 1.14cqi;
+    font-size: 0.91cqi;
     font-weight: 500;
     text-align: center;
     letter-spacing: 0;
     line-height: 1.4;
   }
   .screen {
-    height: 93.33%;
+    height: 95.02%;
     overflow: hidden;
   }
   .screen :global(img) {
     width: 100%;
     height: auto;
   }
+  /* The whole post shows, never cropped, on a black card with even padding */
   .overlay-card {
     position: absolute;
-    left: 6.25%;
-    top: 20%;
-    width: 31.82%;
-    aspect-ratio: 280 / 374;
+    left: 5.45%;
+    top: 14.29%;
+    width: 33.86%;
+    padding: 1.36cqi;
+    background: #000;
     border-radius: 0.9cqi;
-    overflow: hidden;
     border: 1px solid rgba(0, 0, 0, 0.06);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   }
   .overlay-card :global(img) {
+    display: block;
     width: 100%;
-    height: 103.48%;
-    margin-top: -3.48%;
-    object-fit: cover;
-    object-position: top;
+    height: auto;
   }
 
   figcaption {

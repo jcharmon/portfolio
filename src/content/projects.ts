@@ -13,8 +13,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "opm",
-    title: "OPM Retirements",
-    summary: "Helped modernize how America’s federal workforce retires, turning a paper process that took months into a digital one measured in days.",
+    title: "U.S. Office of Personnel Management",
+    summary: "Reimagining how America’s federal workforce retires. Transforming a paper process that took months into a digital one measured in days.",
     ready: true,
   },
   {

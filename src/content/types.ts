@@ -51,7 +51,8 @@ export interface MediaBlock {
   link?: { label: string; href: string };
   /** Bold words that start the caption */
   lead?: string;
-  caption: string[];
+  /** Paragraphs. A later paragraph can start with its own bold words: { lead, text } */
+  caption: (string | { lead: string; text: string })[];
 }
 
 /** A grid of small cards, each with a picture and a short caption */
