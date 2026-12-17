@@ -29,9 +29,11 @@ import fiApp from "../assets/google-fi/fi-app.jpg";
 const googleFi: CaseStudy = {
   slug: "google-fi",
   title: "Google Fi",
+  headline: "Making wireless make sense",
   summary:
     "Led initiatives to bring new features to Google Fi, Google’s wireless carrier, bringing transparency, innovation and simplicity to a traditionally complicated industry.",
   meta: [
+    { label: "Client", value: ["Google Fi"] },
     { label: "Year", value: ["2018"] },
     { label: "Role", value: ["Design lead", "Design mentorship", "UXR / UX / UI design", "Creative direction"] },
     {

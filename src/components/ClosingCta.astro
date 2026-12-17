@@ -1,5 +1,8 @@
 ---
-/** Figma "Case study / Closing CTA". Sits at the end of every case study. */
+/**
+ * Figma "Text" at the end of every case study: one line with a bold lead,
+ * then a Let’s talk link.
+ */
 import TextLink from "./TextLink.astro";
 import { site } from "../content/site";
 interface Props {
@@ -8,49 +11,22 @@ interface Props {
 }
 const {
   title = "This is just a snapshot.",
-  text = "I’d love to walk you through the full story, from start to finish.",
+  text = "I’d love to walk you through the full story.",
 } = Astro.props;
 ---
 <section class="cta">
-  <div class="text">
-    <h2 class="t-heading">{title}</h2>
-    <p class="t-body muted">{text}</p>
-  </div>
-  <div class="actions">
-    <TextLink href={site.email} external strong>Let’s talk</TextLink>
-    <TextLink href="/" arrow={false}>See all work</TextLink>
-  </div>
+  <p class="t-body-l"><strong>{title}</strong> <span class="muted">{text}</span></p>
+  <TextLink href={site.email} external strong>Let’s talk</TextLink>
 </section>
 
 <style>
   .cta {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    padding: 40px 48px;
-    border-radius: var(--radius-card);
-    background: var(--theme-surface);
-  }
-  .text {
-    flex: 1;
+    max-width: var(--text-max);
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
-  .text p {
-    max-width: 480px;
-  }
-  .actions {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  @media (max-width: 1279px) {
-    .cta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 24px;
-      padding: 28px 24px;
-    }
-  }
+  strong { font-weight: 600; color: var(--theme-text); }
+  .muted { color: var(--theme-text-muted); }
 </style>

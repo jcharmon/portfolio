@@ -18,9 +18,11 @@ import motherlode from "../assets/bobbie/motherlode.jpg";
 const bobbie: CaseStudy = {
   slug: "bobbie",
   title: "Bobbie",
+  headline: "Shaking the stigma around formula",
   summary:
     "Helped establish Bobbie as the first DTC infant formula company in the US, on a mission to shake the stigma around how we feed our babies.",
   meta: [
+    { label: "Client", value: ["Bobbie"] },
     { label: "Year", value: ["2021 – 2022"] },
     {
       label: "Role",

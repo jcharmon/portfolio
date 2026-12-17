@@ -48,10 +48,11 @@ const opm: CaseStudy = {
   blocks: [
     {
       type: "text",
-      heading: "Could someone retire in six seconds?",
+      heading: "A little context",
       paragraphs: [
         "The Office of Personnel Management (OPM) is essentially the HR agency for the federal government, overseeing retirement benefits for a workforce of 2.3 million federal employees.",
-        "For decades, retiring from the federal government meant filling out lengthy paper forms, navigating complicated benefit elections and waiting months for a pension to be finalized. Behind the scenes, thousands of specialists worked across disconnected systems, manually piecing together employment histories, interpreting retirement law and calculating benefits. Three previous modernization attempts failed.",
+        "For decades, retiring from the federal government meant filling out lengthy paper forms, navigating complicated benefit elections and waiting months for a pension to be finalized. Behind the scenes, thousands of specialists worked across disconnected systems, manually piecing together employment histories, interpreting retirement law and calculating benefits.",
+        "The team had tried three other modernization attempts with various agencies.",
         "I joined a small team with an ambitious goal: to bring federal retirement online and rethink how the entire system worked. But we wanted to push it further. Could someone retire in six seconds?",
       ],
     },
