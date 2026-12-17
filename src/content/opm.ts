@@ -25,7 +25,7 @@ import annuityEstimate from "../assets/opm/annuity-estimate.jpg";
 const opm: CaseStudy = {
   slug: "opm",
   title: "Retiring the paper era",
-  headline: "Modernized how America’s federal workforce retires",
+  headline: "Reimagining how America’s federal workforce retires",
   summary:
     "I had the privilege to partner with a team to transform a decades-old paper process into a digital experience. What once took months, now takes days.",
   meta: [
