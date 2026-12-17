@@ -103,9 +103,21 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
       // autoplay and shows a play button instead. Keep asking them to play, and
       // retry on the first tap or scroll, which Safari counts as permission.
       const loops = () => [...document.querySelectorAll<HTMLVideoElement>("video[autoplay]")];
+      // If a video has an animated GIF twin, swap to it when autoplay is refused.
+      const toGif = (v: HTMLVideoElement) => {
+        const gif = v.dataset.gif;
+        if (!gif || !v.isConnected) return;
+        const img = document.createElement("img");
+        img.src = gif;
+        img.alt = "";
+        img.setAttribute("style", v.getAttribute("style") || "");
+        img.className = v.className;
+        for (const a of v.getAttributeNames()) if (a.startsWith("data-astro-cid")) img.setAttribute(a, "");
+        v.replaceWith(img);
+      };
       const playAll = () => loops().forEach((v) => {
         v.muted = true;
-        if (v.paused) v.play().catch(() => {});
+        if (v.paused) v.play().catch((e) => { if (e && e.name === "NotAllowedError") toGif(v); });
       });
       playAll();
       document.addEventListener("visibilitychange", () => { if (!document.hidden) playAll(); });
