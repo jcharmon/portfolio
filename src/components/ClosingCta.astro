@@ -1,32 +1,25 @@
 ---
 /**
- * Figma "Text" at the end of every case study: one line with a bold lead,
- * then a Let’s talk link.
+ * Figma "Text" at the end of every case study: one line that ends in an
+ * underlined Let’s talk link.
  */
-import TextLink from "./TextLink.astro";
 import { site } from "../content/site";
 interface Props {
-  title?: string;
   text?: string;
 }
-const {
-  title = "This is just a snapshot.",
-  text = "I’d love to walk you through the full story.",
-} = Astro.props;
+const { text = "I’d love to walk you through the full story." } = Astro.props;
 ---
 <section class="cta">
-  <p class="t-body-l"><strong>{title}</strong> <span class="muted">{text}</span></p>
-  <TextLink href={site.email} external strong>Let’s talk</TextLink>
+  <p class="t-body-l">{text} <a href={site.email} target="_blank" rel="noopener">Let’s talk</a></p>
 </section>
 
 <style>
-  .cta {
-    max-width: var(--text-max);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+  .cta { max-width: var(--text-max); }
+  p { color: var(--theme-text); }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
   }
-  strong { font-weight: 600; color: var(--theme-text); }
-  .muted { color: var(--theme-text-muted); }
 </style>
