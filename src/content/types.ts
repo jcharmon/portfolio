@@ -76,7 +76,7 @@ export interface StatCardsBlock {
   items: { icon: ImageMetadata; title: string; text: string }[];
 }
 
-/** A card listing principles: a name, what it means, and an example */
+/** A card of principle accordions: a name, and inside it what it means and an example */
 export interface PrinciplesBlock {
   type: "principles";
   label: string;
