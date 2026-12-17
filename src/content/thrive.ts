@@ -18,9 +18,11 @@ import designSystem from "../assets/thrive/design-system.jpg";
 const thrive: CaseStudy = {
   slug: "thrive",
   title: "Thrive Mobile",
+  headline: "Keeping people connected to their care",
   summary:
     "Led design for a wireless carrier built around health, helping people on a budget stay connected to their phone, their care and their community.",
   meta: [
+    { label: "Client", value: ["Thrive Mobile"] },
     { label: "Year", value: ["2024 – 2026"] },
     { label: "Role", value: ["Design lead", "Design team mentorship", "Product strategy", "Design system"] },
     {

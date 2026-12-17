@@ -17,9 +17,11 @@ import payment from "../assets/radpad/payment.jpg";
 const radpad: CaseStudy = {
   slug: "radpad",
   title: "RadPad",
+  headline: "The whole lease in one app",
   summary:
     "Designed and launched tools across web, iOS and Android that made RadPad a one-stop shop for renting and leasing.",
   meta: [
+    { label: "Client", value: ["RadPad"] },
     { label: "Year", value: ["2016"] },
     { label: "Role", value: ["Design lead", "Product strategy", "User research", "UX / UI design", "OOH design"] },
     {

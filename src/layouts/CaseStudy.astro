@@ -26,35 +26,33 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
   <Fragment slot="sidebar">
     <div class="side-top">
       <a data-reveal class="back t-body" href="/"><Icon name="arrow-left" size={20} /> All work</a>
-      <div class="info" data-reveal>
-        <h1 class="t-display">{study.title}</h1>
-        <p class="t-body">{study.summary}</p>
-      </div>
       <div data-reveal><MetaList items={study.meta} /></div>
     </div>
   </Fragment>
 
   <div class="content">
-    {study.intro && <p class="intro t-heading" data-reveal>{study.intro}</p>}
+    <!-- Headline, summary and hero sit together as one block (Figma "Intro") -->
+    <div class="top">
+      <div class="info" data-reveal>
+        <h1 class="t-display">{study.headline ?? study.title}</h1>
+        <p class="t-body-l">{study.summary}</p>
+      </div>
 
-    <div class="hero" data-reveal data-loader style={hero.kind === "image" && hero.aspect ? `--hero-aspect: ${hero.aspect}` : undefined}>
-      {hero.kind === "logo-over-photo" ? (
-        <>
-          <Image class="hero-photo" src={hero.photo} alt="" widths={[720, 1200, 1760]} sizes={heroSizes} />
-          <div class="hero-dim" style={`background: rgba(0,0,0,${hero.dim})`}></div>
-          <Image class="hero-logo" src={hero.logo} alt={hero.logoAlt} width={480} />
-        </>
-      ) : (
-        <Image class="hero-photo" src={hero.image} alt={hero.alt} widths={[720, 1200, 1760]} sizes={heroSizes} quality={92} loading="eager" />
-      )}
+      <div class="hero" data-reveal data-loader style={hero.kind === "image" && hero.aspect ? `--hero-aspect: ${hero.aspect}` : undefined}>
+        {hero.kind === "logo-over-photo" ? (
+          <>
+            <Image class="hero-photo" src={hero.photo} alt="" widths={[720, 1200, 1760]} sizes={heroSizes} />
+            <div class="hero-dim" style={`background: rgba(0,0,0,${hero.dim})`}></div>
+            <Image class="hero-logo" src={hero.logo} alt={hero.logoAlt} width={480} />
+          </>
+        ) : (
+          <Image class="hero-photo" src={hero.image} alt={hero.alt} widths={[720, 1200, 1760]} sizes={heroSizes} quality={92} loading="eager" />
+        )}
+      </div>
     </div>
 
-    <!-- On phones the sidebar is hidden, so the title and details show here -->
+    <!-- On phones the sidebar is hidden, so the details show here -->
     <div class="mobile-info">
-      <div class="info" data-reveal>
-        <h1 class="t-display">{study.title}</h1>
-        <p class="t-body">{study.summary}</p>
-      </div>
       <div data-reveal><MetaList items={study.meta} /></div>
     </div>
 
@@ -101,18 +99,24 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
   @media (hover: hover) {
     .back:hover :global(svg) { transform: translateX(-3px); }
   }
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
   .info {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   .content {
     max-width: calc(var(--media-max) + 160px);
-    padding: 80px 80px 120px;
+    padding: 80px;
     display: flex;
     flex-direction: column;
-    gap: 96px;
+    /* Figma: 80px between every component */
+    gap: 80px;
   }
   .hero {
     position: relative;
@@ -153,7 +157,7 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
   .blocks {
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 80px;
   }
   .text-block {
     max-width: var(--text-max);
@@ -161,20 +165,14 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
     flex-direction: column;
     gap: 16px;
   }
-  .text-block + .text-block { margin-top: 24px; }
   .paras {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
-  .text-block + :global(.media-block),
-  .text-block + :global(.highlights),
-  .text-block + :global(.principles),
-  :global(.highlights) + :global(.media-block) { margin-top: 24px; }
-  .intro { max-width: var(--text-max); }
 
   @media (max-width: 1279px) {
-    .content { padding: 64px 48px 96px; }
+    .content { padding: 64px 48px; }
   }
   @media (max-width: 1023px) {
     .content {
@@ -182,19 +180,11 @@ const heroSizes = "(max-width: 1023px) calc(100vw - 32px), 880px";
       gap: 48px;
     }
     .hero { aspect-ratio: var(--hero-aspect, 358 / 244); }
-    .mobile-info {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .info { gap: 16px; }
+    .mobile-info { display: block; }
+    .top { gap: 24px; }
+    .info { gap: 12px; }
     .blocks { gap: 48px; }
     .text-block { gap: 12px; }
-    .text-block + .text-block,
-    .text-block + :global(.media-block),
-    .text-block + :global(.highlights),
-    .text-block + :global(.principles),
-    :global(.highlights) + :global(.media-block) { margin-top: 0; }
     .paras { gap: 0; }
   }
 </style>

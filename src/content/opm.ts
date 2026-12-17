@@ -25,8 +25,9 @@ import annuityEstimate from "../assets/opm/annuity-estimate.jpg";
 const opm: CaseStudy = {
   slug: "opm",
   title: "Retiring the paper era",
+  headline: "Reimagining how America’s federal workforce retires",
   summary:
-    "Modernized how America’s federal workforce retires, transforming a decades-old paper process into a digital experience. What once took months, now takes days.",
+    "I had the privilege to partner with a team to transform a decades-old paper process into a digital experience. What once took months, now takes days.",
   meta: [
     { label: "Client", value: ["U.S. Office of Personnel Management"] },
     { label: "Year", value: ["2025 – 2026"] },
@@ -48,16 +49,17 @@ const opm: CaseStudy = {
   blocks: [
     {
       type: "text",
-      heading: "Could someone retire in six seconds?",
+      heading: "A little context",
       paragraphs: [
         "The Office of Personnel Management (OPM) is essentially the HR agency for the federal government, overseeing retirement benefits for a workforce of 2.3 million federal employees.",
-        "For decades, retiring from the federal government meant filling out lengthy paper forms, navigating complicated benefit elections and waiting months for a pension to be finalized. Behind the scenes, thousands of specialists worked across disconnected systems, manually piecing together employment histories, interpreting retirement law and calculating benefits. Three previous modernization attempts failed.",
+        "For decades, retiring from the federal government meant filling out lengthy paper forms, navigating complicated benefit elections and waiting months for a pension to be finalized. Behind the scenes, thousands of specialists worked across disconnected systems, manually piecing together employment histories, interpreting retirement law and calculating benefits.",
+        "The team had tried three other modernization attempts with various agencies.",
         "I joined a small team with an ambitious goal: to bring federal retirement online and rethink how the entire system worked. But we wanted to push it further. Could someone retire in six seconds?",
       ],
     },
     {
       type: "text",
-      heading: "A system buried in decades of complexity.",
+      heading: "A system buried in decades of complexity",
       paragraphs: [
         "Calculating a federal pension requires an extraordinary amount of information. An employee’s salary history, years of service, military service, insurance elections and survivor benefits can all influence what they receive every month for the rest of their life.",
         "Much of that information lived across disconnected government systems. Older records were stored hundreds of feet underground in a former limestone mine in Boyers, Pennsylvania. The knowledge needed to make sense of it was equally fragmented, embedded in legislation, legacy software and the minds of experienced retirement specialists.",

@@ -87,7 +87,10 @@ export type Block = TextBlock | MediaBlock | HighlightsBlock | StatCardsBlock | 
 
 export interface CaseStudy {
   slug: string;
+  /** Client or project name, used for the browser tab */
   title: string;
+  /** Big headline at the top of the page. Leave out to show the title instead */
+  headline?: string;
   summary: string;
   meta: { label: string; value: string[] }[];
   /** Small black logo mark (not shown on the site right now; kept for later) */

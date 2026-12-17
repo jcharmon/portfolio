@@ -18,9 +18,11 @@ import designLibrary from "../assets/nextnav/design-library.jpg";
 const nextnav: CaseStudy = {
   slug: "nextnav",
   title: "NextNav",
+  headline: "Finding first responders floor by floor",
   summary:
     "Partnered with NextNav’s founders to bring their breakthrough location tech to life, designing the iOS and tablet apps that keep first responders safe.",
   meta: [
+    { label: "Client", value: ["NextNav"] },
     { label: "Year", value: ["2021"] },
     { label: "Role", value: ["Design lead", "UXR / UX / UI design", "Design system"] },
     { label: "Teamwork made it possible", value: ["TM, John Ashenden and the NextNav leadership team."] },
